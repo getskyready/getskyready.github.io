@@ -16,7 +16,7 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #9
 .btn{background:var(--c);color:#fff;width:100%;min-height:56px;font-size:17px}.btn:hover{background:#e84b3f}
 .btn[data-on]{background:#fff;color:var(--d)}
 .ghost{background:transparent;color:#b9bce0;min-height:40px}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 20px "Inter Tight",sans-serif;letter-spacing:-.02em}.logo i{font-style:normal;font-weight:500;opacity:.65}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 20px "Inter Tight",sans-serif;letter-spacing:-.02em}.logo i{font-style:normal;font-weight:500;color:#ff7a6e}.logo em{font-style:normal;color:#9aa0ff}
 .stage{background:var(--d);color:#fff;padding:26px 0 34px}
 .panel{display:flex;justify-content:center;gap:40px;margin:30px 0 22px}
 .p{text-align:center;font-size:14px;color:#b9bce0;opacity:.55;transition:opacity .3s}.p.on{opacity:1;color:#fff}
@@ -39,7 +39,7 @@ textarea{width:100%;min-height:120px;margin-top:18px;padding:14px;border-radius:
 
 <div class="stage"><div class="w">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-<a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#5b60f0"/><path d="M7 22c5.6-.5 10.8-4.2 17.5-13-1.4 8-5.9 13.2-12.6 14.7z" fill="#fff"/><circle cx="10" cy="10.5" r="2.2" fill="#fff" opacity=".55"/></svg><span><i>get</i>SkyReady</span></a>
+<a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#5b60f0"/><path d="M7 22c5.6-.5 10.8-4.2 17.5-13-1.4 8-5.9 13.2-12.6 14.7z" fill="#fff"/><circle cx="10" cy="10.5" r="2.2" fill="#fff" opacity=".55"/></svg><span><i>get</i><em>Sky</em>Ready</span></a>
 <span id="step" style="font-size:14px;color:#b9bce0">Practice panel</span>
 </div>
 <div class="panel"><div class="p" id="pA"><div class="av">R</div>Riya · HR lead</div><div class="p" id="pB"><div class="av">M</div>Meera · Senior crew</div></div>
@@ -89,9 +89,9 @@ var syn=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechR
 var queue,asked,turn,cur,ups,base="",listening=false;
 function loadV(){voices=syn?syn.getVoices().filter(function(v){return /en/i.test(v.lang)}):[]}
 if(syn){loadV();syn.onvoiceschanged=loadV}
-function voiceFor(k){var ind=voices.filter(function(v){return /IN/.test(v.lang)});var pool=ind.length?ind:voices;return pool.length?pool[k=="A"?0:Math.min(1,pool.length-1)]:null}
+function voiceFor(k){var ind=voices.filter(function(v){return /GB/.test(v.lang)});var pool=ind.length?ind:voices;return pool.length?pool[k=="A"?0:Math.min(1,pool.length-1)]:null}
 function who(k){$("pA").classList.toggle("on",k=="A");$("pB").classList.toggle("on",k=="B")}
-function say(t,k){$("q").textContent=t;who(k);if(!syn)return;syn.cancel();var u=new SpeechSynthesisUtterance(t);var v=voiceFor(k);if(v)u.voice=v;u.lang=v?v.lang:"en-IN";u.rate=.95;u.pitch=k=="A"?1.05:.95;u.onend=function(){who("")};syn.speak(u)}
+function say(t,k){$("q").textContent=t;who(k);if(!syn)return;syn.cancel();var u=new SpeechSynthesisUtterance(t);var v=voiceFor(k);if(v)u.voice=v;u.lang=v?v.lang:"en-GB";u.rate=.95;u.pitch=k=="A"?1.05:.95;u.onend=function(){who("")};syn.speak(u)}
 function ui(){var v=!!SR;$("live").hidden=!v;$("mic").hidden=!v;$("ans").hidden=v;$("send").hidden=v;$("live").className="";$("live").textContent="Tap the mic when you're ready to answer.";$("ans").value="";$("mic").textContent="Tap to answer";delete $("mic").dataset.on}
 function prog(){$("bar").style.width=(turn/6*100)+"%";$("step").textContent=turn<6?"Question "+(turn+1)+" of 6":"Done"}
 function ask(){cur=queue.shift();prog();ui();say(cur.t,cur.p)}
