@@ -63,7 +63,7 @@ $("oA").style.setProperty("--o",Math.min(o*3,1));$("oA").style.setProperty("--s"
 function clock(){const s=Math.floor((Date.now()-t0)/1000);$("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function done(msg){cancelAnimationFrame(raf);clearInterval(tick);conv=null;$("go").hidden=false;$("go").disabled=false;$("go").lastChild.textContent="Start a new interview";$("end").hidden=true;$("wA").classList.remove("on");$("wB").classList.remove("on");$("oA").style.transform=$("oB").style.transform="";$("status").textContent=msg||"Interview finished";}
 $("go").onclick=async()=>{
-$("go").disabled=true;$("status").textContent="Connecting…";$("note").textContent="Use headphones in a quiet room.";
+ending=false;$("end").textContent="End interview";$("go").disabled=true;$("status").textContent="Connecting…";$("note").textContent="Use headphones in a quiet room.";
 try{
 try{const d=document.documentElement;if(matchMedia("(max-width:820px)").matches&&d.requestFullscreen)await d.requestFullscreen().catch(()=>{})}catch(e){}
 await navigator.mediaDevices.getUserMedia({audio:true});
@@ -77,6 +77,6 @@ onMessage:m=>{if(m&&m.source==="ai"&&m.message)$("cap").textContent=m.message}
 });
 }catch(e){console.error(e);done("Couldn't start");$("note").textContent=e&&e.name==="NotAllowedError"?"Microphone blocked. Allow it in your browser settings, then try again.":"Couldn't connect. Check your internet and try again.";}
 };
-$("end").onclick=async()=>{try{await conv?.endSession()}catch(e){}done("Interview ended")};
+let ending=false;$("end").onclick=async()=>{if(!conv)return;if(ending){try{await conv.endSession()}catch(e){}done("Interview ended");return}ending=true;$("end").textContent="End now, skip feedback";$("status").textContent="Riya is preparing your feedback…";try{conv.sendUserMessage("[System note: the candidate has chosen to end the interview early. Ask no more questions. Say the interview is incomplete, give short feedback on only the answers given so far with a score out of 10, then say goodbye and end the call.]")}catch(e){try{await conv.endSession()}catch(x){}done("Interview ended")}};
 </script>
 </body></html>
