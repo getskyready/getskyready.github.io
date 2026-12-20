@@ -30,7 +30,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #9ea2ff;outline-offset:2p
 #go{background:var(--c);color:#fff;min-height:60px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px}
 #go:disabled{opacity:.5;cursor:wait}
 #end{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);min-height:52px}
-.note{font-size:13px;color:#8f93bd;text-align:center;margin:0}
+#sb{background:#fff;color:#0b0d2a;border-radius:16px;padding:24px;margin-top:22px}#sb h2{font:700 26px "Inter Tight",sans-serif;margin:0 0 12px}#sb h3{font:600 18px "Inter Tight",sans-serif;margin:20px 0 6px}.sc{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.big{font:700 56px/1 "Inter Tight",sans-serif;color:#5b60f0}.big small{font-size:22px;color:#5d6283}.tag{display:inline-block;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}.tag.inc{background:#fff1ef;color:#c0392b}.tag.ok{background:#e9fbf2;color:#14804a}.sc p{margin:6px 0 0;color:#5d6283;font-size:14px}.fb{background:#f5f6fc;border-left:3px solid #ff5a4e;border-radius:8px;padding:14px;margin:0}.tr p{margin:6px 0;font-size:15px}.tr .u{color:#5d6283}.sbn{color:#5d6283;font-size:14px}.note{font-size:13px;color:#8f93bd;text-align:center;margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="wrap">
@@ -55,15 +55,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #9ea2ff;outline-offset:2p
 <script type="module">
 const AGENT="agent_8901maah9ewyfwes3hw68rha97ww";
 const $=i=>document.getElementById(i);
-let conv=null,raf=0,t0=0,tick=0;
+let conv=null,raf=0,t0=0,tick=0;const LOG=[];const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);function board(){if(!LOG.length)return;let el=$("sb");if(!el){el=document.createElement("section");el.id="sb";document.querySelector(".wrap").appendChild(el)}const ai=LOG.filter(x=>x.s==="ai").map(x=>x.t),all=ai.join(" "),mm=all.match(/(\d{1,2})\s*(?:\/|out of)\s*10/i),sc=mm?Math.min(10,+mm[1]):null,inc=/incomplete/i.test(all)||!/end of your interview/i.test(all),n=LOG.filter(x=>x.s==="user").length,fb=ai.slice(-3).join(" ");el.hidden=false;el.innerHTML='<h2>Your scoreboard</h2><div class="sc"><div class="big">'+(sc!=null?sc:'–')+'<small>/10</small></div><div><span class="tag '+(inc?'inc':'ok')+'">'+(inc?'Incomplete interview':'Complete interview')+'</span><p>'+n+' answers given · '+esc($("timer").textContent)+'</p></div></div><h3>Riya&#39;s feedback</h3><p class="fb">'+esc(fb)+'</p><h3>Your interview</h3><div class="tr">'+LOG.map(x=>'<p class="'+(x.s==="ai"?'a':'u')+'"><b>'+(x.s==="ai"?'Riya':'You')+'</b> '+esc(x.t)+'</p>').join('')+'</div>'+(inc?'<p class="sbn">Complete a full interview to get your full score.</p>':'');try{const h=JSON.parse(localStorage.getItem("gsl")||"[]");h.push({d:Date.now(),sc,inc});localStorage.setItem("gsl",JSON.stringify(h.slice(-10)))}catch(e){}setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),300)}
 function setMode(m){const sp=m==="speaking";$("wA").classList.toggle("on",sp);$("wB").classList.toggle("on",!sp);$("status").textContent=sp?"Riya is speaking…":"Your turn, take your time";}
 function anim(){if(!conv)return;let o=0,i=0;try{o=conv.getOutputVolume()||0;i=conv.getInputVolume()||0}catch(e){}
 const so=1+Math.min(o*2.2,.35),si=1+Math.min(i*2.2,.35);$("oA").style.transform="scale("+so+")";$("oB").style.transform="scale("+si+")";
 $("oA").style.setProperty("--o",Math.min(o*3,1));$("oA").style.setProperty("--s",1+o);$("oB").style.setProperty("--o",Math.min(i*3,1));$("oB").style.setProperty("--s",1+i);raf=requestAnimationFrame(anim)}
 function clock(){const s=Math.floor((Date.now()-t0)/1000);$("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-function done(msg){cancelAnimationFrame(raf);clearInterval(tick);conv=null;$("go").hidden=false;$("go").disabled=false;$("go").lastChild.textContent="Start a new interview";$("end").hidden=true;$("wA").classList.remove("on");$("wB").classList.remove("on");$("oA").style.transform=$("oB").style.transform="";$("status").textContent=msg||"Interview finished";}
+function done(msg){cancelAnimationFrame(raf);clearInterval(tick);conv=null;$("go").hidden=false;$("go").disabled=false;$("go").lastChild.textContent="Start a new interview";$("end").hidden=true;$("wA").classList.remove("on");$("wB").classList.remove("on");$("oA").style.transform=$("oB").style.transform="";$("status").textContent=msg||"Interview finished";board();}
 $("go").onclick=async()=>{
-ending=false;$("end").textContent="End interview";$("go").disabled=true;$("status").textContent="Connecting…";$("note").textContent="Use headphones in a quiet room.";
+LOG.length=0;if($("sb"))$("sb").hidden=true;ending=false;$("end").textContent="End interview";$("go").disabled=true;$("status").textContent="Connecting…";$("note").textContent="Use headphones in a quiet room.";
 try{
 try{const d=document.documentElement;if(matchMedia("(max-width:820px)").matches&&d.requestFullscreen)await d.requestFullscreen().catch(()=>{})}catch(e){}
 await navigator.mediaDevices.getUserMedia({audio:true});
@@ -73,7 +73,7 @@ onConnect:()=>{t0=Date.now();tick=setInterval(clock,1000);$("go").hidden=true;$(
 onDisconnect:()=>done("Interview finished. Well done for practising."),
 onError:e=>{console.error(e);$("note").textContent="Connection problem. Please try again."},
 onModeChange:({mode})=>setMode(mode),
-onMessage:m=>{if(m&&m.source==="ai"&&m.message)$("cap").textContent=m.message}
+onMessage:m=>{if(!m||!m.message)return;LOG.push({s:m.source,t:m.message});if(m.source==="ai")$("cap").textContent=m.message}
 });
 }catch(e){console.error(e);done("Couldn't start");$("note").textContent=e&&e.name==="NotAllowedError"?"Microphone blocked. Allow it in your browser settings, then try again.":"Couldn't connect. Check your internet and try again.";}
 };
