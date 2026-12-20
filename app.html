@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice panel | getSkyReady</title>
+<meta name="description" content="A practice cabin crew interview panel: hear questions aloud, answer by voice, get follow-up questions and a report with model answers.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--d:#0b0d2a;--i:#161a5c;--a:#5b60f0;--c:#ff5a4e;--l:#f5f6fc;--m:#5d6283;--b:#e3e5f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;color:var(--d);background:#fff;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.15}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+button,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;font-weight:600;min-height:48px;padding:0 22px}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #9ea2ff;outline-offset:2px}
+.btn{background:var(--c);color:#fff;width:100%;min-height:56px;font-size:17px}.btn:hover{background:#e84b3f}
+.btn[data-on]{background:#fff;color:var(--d)}
+.ghost{background:transparent;color:#b9bce0;min-height:40px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 20px "Inter Tight",sans-serif;letter-spacing:-.02em}.logo i{font-style:normal;font-weight:500;opacity:.65}
+.stage{background:var(--d);color:#fff;padding:26px 0 34px}
+.panel{display:flex;justify-content:center;gap:40px;margin:30px 0 22px}
+.p{text-align:center;font-size:14px;color:#b9bce0;opacity:.55;transition:opacity .3s}.p.on{opacity:1;color:#fff}
+.av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:600 26px "Inter Tight";border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);margin:0 auto 8px}
+.p.on .av{border-color:#fff;box-shadow:0 0 0 8px rgba(91,96,240,.35)}
+.q{font:600 clamp(22px,4.6vw,28px)/1.3 "Inter Tight";text-align:center;min-height:2.6em;margin:0}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:26px;overflow:hidden}.bar b{display:block;height:100%;width:0;background:var(--a);transition:width .4s}
+#live{margin-top:18px;min-height:100px;padding:16px;border-radius:12px;background:var(--i);color:#b9bce0;font-size:16px}#live.has{color:#fff}
+textarea{width:100%;min-height:120px;margin-top:18px;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:var(--i);color:#fff;font-size:16px}
+.note{font-size:13px;color:#8f93bd;margin-top:12px;text-align:center}
+.rep{padding:48px 0 72px}
+.big{font:700 64px/1 "Inter Tight";color:var(--a)}
+.met{display:grid;gap:10px;flex:1;min-width:220px}.met div{font-size:15px}.met i{display:block;height:8px;border-radius:8px;background:var(--l);margin-top:4px;overflow:hidden}.met i b{display:block;height:100%;background:var(--a)}
+.box{border-top:1px solid var(--b);padding-top:18px;margin-top:22px}.box h3{font-size:19px;margin-bottom:8px}.box ul{margin:0;padding-left:20px}
+.model{background:var(--l);border-left:3px solid var(--c);border-radius:8px;padding:16px}
+.hist{display:flex;gap:8px;align-items:flex-end;height:90px}.hist div{flex:1;background:var(--a);border-radius:6px 6px 0 0;color:#fff;font-size:12px;text-align:center}
+.badge{display:inline-block;background:var(--c);color:#fff;border-radius:8px;padding:6px 12px;font-weight:600;font-size:14px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<div class="stage"><div class="w">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#5b60f0"/><path d="M7 22c5.6-.5 10.8-4.2 17.5-13-1.4 8-5.9 13.2-12.6 14.7z" fill="#fff"/><circle cx="10" cy="10.5" r="2.2" fill="#fff" opacity=".55"/></svg><span><i>get</i>SkyReady</span></a>
+<span id="step" style="font-size:14px;color:#b9bce0">Practice panel</span>
+</div>
+<div class="panel"><div class="p" id="pA"><div class="av">R</div>Riya · HR lead</div><div class="p" id="pB"><div class="av">M</div>Meera · Senior crew</div></div>
+<h1 class="q" id="q">Your interview panel is ready.</h1>
+<div class="bar"><b id="bar"></b></div>
+<div id="pre" style="margin-top:26px">
+<p style="color:#b9bce0;text-align:center;margin:0 0 18px">6 questions, about 10 minutes. Answer out loud, like the real day. Use headphones in a quiet room.</p>
+<button class="btn" id="start">Start my interview</button>
+</div>
+<div id="run" hidden>
+<div id="live" hidden>Tap the mic when you're ready to answer.</div>
+<textarea id="ans" hidden placeholder="Type your answer in English…"></textarea>
+<button class="btn" id="mic" hidden style="margin-top:16px">Tap to answer</button>
+<button class="btn" id="send" hidden style="margin-top:16px">Send answer</button>
+<div style="text-align:center"><button class="ghost" id="rep">Repeat question</button></div>
+</div>
+<p class="note" id="note">Voice answers work best in Chrome on Android or a computer.</p>
+</div></div>
+
+<div class="rep" id="out" hidden><div class="w">
+<h2 style="font-size:32px">Your interview report</h2>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:16px"><div><div class="big" id="score">–</div><div style="color:var(--m);font-size:14px">overall, out of 10</div></div><div class="met" id="met"></div></div>
+<div id="badge"></div>
+<div class="box"><h3>What worked</h3><ul id="good"></ul></div>
+<div class="box"><h3>Fix before your real interview</h3><ul id="fix"></ul></div>
+<div class="box"><h3>Your weakest answer, made stronger</h3><p style="color:var(--m);margin:0 0 10px" id="wq"></p><div class="model" id="model"></div></div>
+<div class="box"><h3>Your progress</h3><div class="hist" id="hist"></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><button class="btn" id="again" style="flex:1 1 220px">Practise again</button><a href="./#buy" style="flex:1 1 220px;display:grid;place-items:center;min-height:56px;border-radius:10px;border:1px solid var(--b);color:var(--d);text-decoration:none;font-weight:600">Get the full program</a></div>
+<p style="font-size:13px;color:var(--m);margin-top:18px">Practice mode: scores are based on answer length, structure, filler words and service language. It does not guarantee selection.</p>
+</div></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var BANK=[
+{k:"intro",p:"A",t:"Good morning. Please introduce yourself.",m:"Good morning. I'm Priya from Lucknow. I finished my B.Com last year and have worked six months in retail customer service, where I learned to stay calm and polite with difficult customers. I'm disciplined about fitness and grooming, and I enjoy making people feel comfortable. I want to be cabin crew because it combines safety, service and teamwork, and I'm ready for that responsibility."},
+{k:"why",p:"B",t:"Why do you want to become cabin crew?",m:"I want a role where my work directly affects how safe and cared for people feel. In my customer service job, the best part of my day was calming an upset customer and seeing them leave happy. Cabin crew is that same feeling with higher responsibility: passenger safety first, then service. I also like working in a close team where everyone depends on each other."},
+{k:"sit",p:"B",t:"A passenger refuses to fasten the seatbelt before take-off. What will you do?",m:"I would stay calm and speak to them politely and privately. I would explain that the seatbelt is a safety rule for their own protection during take-off. If they still refused, I would not argue. I would inform the senior crew member immediately, because the aircraft cannot take off until every passenger is secured. Safety comes first, but I'd keep my tone respectful throughout."},
+{k:"team",p:"A",t:"Tell us about a time you worked in a team to solve a problem.",m:"During our college fest, our food stall supplier cancelled on the morning of the event. Our team of five split the work: two of us called local vendors, two rearranged the menu, and I handled the customers and explained the delay. We opened just forty minutes late and sold out by evening. I learned that clear roles and calm communication matter more than panic."},
+{k:"press",p:"B",t:"What is your biggest weakness?",m:"I used to hesitate to speak in English in front of a group, because I worried about making mistakes. Over the last few months I've practised every day: speaking out loud, recording my answers and joining group discussions. I'm much more confident now, and I keep practising because clear communication is essential for cabin crew."},
+{k:"close",p:"A",t:"Why should we select you today?",m:"You should select me because I bring calm under pressure, real customer service experience and genuine care for people. I meet the grooming and fitness standards, I learn quickly, and I take safety rules seriously. Most of all, I'm committed to this career, not just the travel. I'll represent your airline with professionalism on every flight."}];
+var FILL=/\b(um+|uh+|like|basically|actually|you know)\b/gi;
+var EX=/\b(once|when i|for example|for instance|last year|in my|i handled|i helped|during)\b/i;
+var CON=/\b(first|then|after that|finally|because|so that|which is why)\b/i;
+var SV=["passenger","safety","safe","calm","help","service","team","care","comfortable","smile","listen","respect","customer","responsib","polite"];
+var syn=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,voices=[];
+var queue,asked,turn,cur,ups,base="",listening=false;
+function loadV(){voices=syn?syn.getVoices().filter(function(v){return /en/i.test(v.lang)}):[]}
+if(syn){loadV();syn.onvoiceschanged=loadV}
+function voiceFor(k){var ind=voices.filter(function(v){return /IN/.test(v.lang)});var pool=ind.length?ind:voices;return pool.length?pool[k=="A"?0:Math.min(1,pool.length-1)]:null}
+function who(k){$("pA").classList.toggle("on",k=="A");$("pB").classList.toggle("on",k=="B")}
+function say(t,k){$("q").textContent=t;who(k);if(!syn)return;syn.cancel();var u=new SpeechSynthesisUtterance(t);var v=voiceFor(k);if(v)u.voice=v;u.lang=v?v.lang:"en-IN";u.rate=.95;u.pitch=k=="A"?1.05:.95;u.onend=function(){who("")};syn.speak(u)}
+function ui(){var v=!!SR;$("live").hidden=!v;$("mic").hidden=!v;$("ans").hidden=v;$("send").hidden=v;$("live").className="";$("live").textContent="Tap the mic when you're ready to answer.";$("ans").value="";$("mic").textContent="Tap to answer";delete $("mic").dataset.on}
+function prog(){$("bar").style.width=(turn/6*100)+"%";$("step").textContent=turn<6?"Question "+(turn+1)+" of 6":"Done"}
+function ask(){cur=queue.shift();prog();ui();say(cur.t,cur.p)}
+function followUp(a){if(ups>=2||!queue.length)return null;var w=a.split(/\s+/).length,o=cur.p=="A"?"B":"A";
+if(w<20)return{k:cur.k,p:o,t:"That was quite short. Can you give me one specific example?"};
+if(/travel|explore|countries|world/i.test(a)&&cur.k!="sit")return{k:cur.k,p:"B",t:"Travel is a perk, not the job. What about the actual work attracts you?"};
+if(/help/i.test(a)&&!EX.test(a))return{k:cur.k,p:"B",t:"You said you like helping people. Tell me about a time you actually did."};
+if(cur.k=="intro"&&!/experience|worked|job|internship|college|graduat|course/i.test(a))return{k:"intro",p:"A",t:"What have you done after school that prepared you for this role?"};
+return null}
+function answer(a){a=(a||"").trim();if(a.split(/\s+/).length<4){$("note").textContent="Say a little more, at least one full sentence.";return}
+$("note").textContent="";asked.push({q:cur,a:a});turn++;var f=followUp(a);
+if(f){ups++;var idx=-1;for(var i=queue.length-1;i>=0;i--){if(queue[i].k!="close"){idx=i;break}}if(idx>-1)queue.splice(idx,1);queue.unshift(f)}
+if(turn<6&&queue.length)ask();else report()}
+function score(a){var w=a.split(/\s+/).length,f=(a.match(FILL)||[]).length;
+var fl=w<20?3:w<40?5:w<70?7:w<=160?9:7;fl=Math.max(1,fl-Math.min(3,f*.5));
+var st=3+(EX.test(a)?4:0)+(CON.test(a)?3:0);
+var low=a.toLowerCase(),hits=SV.filter(function(s){return low.indexOf(s)>-1}).length,sv=Math.min(10,2+hits*2);
+return{fl:Math.round(fl),st:st,sv:sv,f:f,w:w,t:(fl+st+sv)/3}}
+function li(id,arr){$(id).replaceChildren.apply($(id),arr.map(function(t){var e=document.createElement("li");e.textContent=t;return e}))}
+function report(){who("");$("run").hidden=true;$("step").textContent="Done";$("bar").style.width="100%";$("q").textContent="Thank you. That's the end of your interview.";
+if(syn)syn.cancel();
+var S=asked.map(function(x){return score(x.a)}),avg=function(k){return S.reduce(function(s,x){return s+x[k]},0)/S.length};
+var fl=avg("fl"),st=avg("st"),sv=avg("sv"),fil=S.reduce(function(s,x){return s+x.f},0),ov=Math.round((fl+st+sv)/3);
+$("score").textContent=ov;
+$("met").innerHTML=[["Fluency",fl],["Structure",st],["Service mindset",sv]].map(function(r){var v=Math.round(r[1]);return '<div>'+r[0]+' · '+v+'/10<i><b style="width:'+(v*10)+'%"></b></i></div>'}).join("");
+var good=[],fix=[];
+if(fl>=7)good.push("Your answers had a good length and flow.");else fix.push("Speak longer: aim for 45–90 seconds per answer.");
+if(st>=7)good.push("You used real examples and linked your points clearly.");else fix.push("Use a real example in every answer: the situation, what you did, and the result.");
+if(sv>=7)good.push("You spoke the panel's language: passengers, safety and teamwork.");else fix.push("Mention passengers, safety and teamwork. That's what panels listen for.");
+if(fil>3)fix.push("Cut filler words like 'um', 'like' and 'basically'. You used "+fil+".");
+if(!good.length)good.push("You completed a full interview round. That's how confidence starts.");
+if(!fix.length)fix.push("Keep practising daily so your answers stay natural, not memorised.");
+li("good",good);li("fix",fix);
+var wi=0;S.forEach(function(x,i){if(x.t<S[wi].t)wi=i});var wk=asked[wi].q.k,b=BANK.filter(function(x){return x.k==wk})[0];
+$("wq").textContent="Question: "+asked[wi].q.t;$("model").textContent=b.m;
+$("badge").innerHTML=ov>=8?'<span class="badge">Selection Ready</span>':"";
+var h=[];try{h=JSON.parse(localStorage.getItem("gsr")||"[]")}catch(e){}h.push(ov);h=h.slice(-7);try{localStorage.setItem("gsr",JSON.stringify(h))}catch(e){}
+$("hist").innerHTML=h.map(function(v){return '<div style="height:'+Math.max(v,1)*10+'%">'+v+'</div>'}).join("");
+$("out").hidden=false;$("out").scrollIntoView({behavior:"smooth"})}
+$("start").onclick=function(){queue=BANK.slice();asked=[];turn=0;ups=0;$("out").hidden=true;$("pre").hidden=true;$("run").hidden=false;ask()};
+$("again").onclick=function(){window.scrollTo({top:0,behavior:"smooth"});$("start").onclick()};
+$("rep").onclick=function(){if(cur)say(cur.t,cur.p)};
+$("send").onclick=function(){answer($("ans").value)};
+$("mic").onclick=function(){
+if(listening){rec.stop();return}
+if(syn)syn.cancel();who("");base="";
+rec=new SR();rec.lang="en-IN";rec.continuous=true;rec.interimResults=true;
+rec.onresult=function(e){var fin="",tmp="";for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+" ";else tmp+=e.results[i][0].transcript}base=fin.trim();$("live").textContent=(fin+tmp).trim()||"Listening…";$("live").className="has"};
+rec.onerror=function(e){if(e.error=="not-allowed"){SR=null;ui();$("note").textContent="Microphone blocked. Type your answer instead."}};
+rec.onend=function(){listening=false;delete $("mic").dataset.on;$("mic").textContent="Tap to answer";if(base)answer(base)};
+try{rec.start();listening=true;$("mic").dataset.on="";$("mic").textContent="Done, submit my answer";$("live").textContent="Listening…";$("live").className="has"}catch(e){}};
+if(!SR)$("note").textContent="Voice input isn't supported in this browser, so you'll type your answers. For voice, use Chrome.";
+})();
+</script>
+</body></html>
