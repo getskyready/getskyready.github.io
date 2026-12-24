@@ -1,0 +1,24 @@
+/* royal blue version: loads after site.css */
+.blue{--ink:#0b1a4a;--soft:#48588a;--cloud:#f3f7fe;--wall:#dde7f7;--dusk:#0c2272;--coral:#1f49e0;--red:#d8463b;--indigo:#1f49e0;--peach:#bcd6ff;--line:#cddaf0;--l2:#1f49e0;--l3:#0b1a4a}
+.blue .btn{color:#fff;box-shadow:0 1px 0 #6f92ff inset,0 14px 30px -12px #1f49e0b0}
+@media(hover:hover) and (pointer:fine){.blue .btn:hover{box-shadow:0 1px 0 #6f92ff inset,0 20px 38px -12px #1f49e0}}
+.blue .link{text-decoration-color:#1f49e0}
+.blue .hero p{color:#33457c}
+.blue .nav.sky{--l1:#ff9a90;--l2:#a9c6ff;--l3:#fff}.blue .nav.solid{background:#f3f7feeb}
+.blue .pin::after{background:linear-gradient(#f3f7fe00,#f3f7fe)}
+.blue .lines p{text-shadow:0 2px 40px #0a1f6e99}
+.blue .opts [aria-checked=true]{background:#e8effe}
+.blue .heard::before{background:radial-gradient(circle,#4d86ff,#4d86ff00 68%)}
+.blue .cap,.blue .plate small{color:#bcd0fa}.blue .sheet .cap{color:var(--soft)}
+.blue .room{background:linear-gradient(#f3f7fe,#cfdffa 55%,#9dbdf7)}
+.blue .screen{--l2:#8fb2ff;background:#081238;box-shadow:0 0 0 2px #1d357f,0 90px 120px -60px #0c2272cc}
+.blue .tile{background:#12266b}.blue .her{background:linear-gradient(#2450c4,#0f2269)}.blue .pane{background:linear-gradient(145deg,#8db0ff,#1c3b9c)}
+.blue .tile::after{box-shadow:inset 0 0 0 3px #9cc0ff}.blue .glass{background-image:url(sky-blue.webp)}
+.blue .s1{background:linear-gradient(160deg,#2a59f0,#0c2272)}.blue .s4 .cap{color:#274483}
+.blue .row em{background:linear-gradient(90deg,var(--indigo) calc(var(--v)*100%),#dde7f7 0)}.blue .row:first-child em{background:linear-gradient(90deg,var(--red) calc(var(--v)*100%),#dde7f7 0)}
+.blue .dash{stroke:#b9cbea}
+.blue .offer{background-image:url(sky-blue.webp)}.blue .offer::before{background:linear-gradient(#0a1f6ee6,#0a1f6e33 70%)}.blue .fine{text-shadow:0 1px 12px #0a1f6e}
+.blue .shine{background:radial-gradient(420px circle at var(--x,-50%) var(--y,-50%),#a9c6ff66,#a9c6ff00 70%)}
+.blue .last{background:linear-gradient(#f3f7fe,#b5cffc 60%,#6f9bf5)}.blue .last .btn{background:#0b1a4a;box-shadow:0 20px 40px -16px #0b1a4a}
+.blue footer{--l2:#8fb2ff;background:#081238}
+.blue #rj{filter:saturate(.35) brightness(1.06) drop-shadow(0 22px 16px #0c227240)}
