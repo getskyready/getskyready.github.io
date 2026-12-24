@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>GetSkyReady – Live Interview with Yukti (Gemini test)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--d:#0b0d2a;--i:#161a5c;--a:#5b60f0;--c:#ff5a4e}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:radial-gradient(circle at 50% 0,#1d2270,var(--d) 70%);color:#fff;min-height:100dvh;display:flex;flex-direction:column}
+header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font:800 20px 'Inter Tight'}.logo i{font-style:normal;color:#ff7a6e}.logo em{font-style:normal;color:#9aa0ff}
+.tag{font-size:11px;background:#ffffff18;padding:4px 9px;border-radius:20px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:18px;text-align:center}
+.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:20px;width:100%;max-width:440px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff33;background:#0b0d2a;color:#fff;font-size:15px;margin:8px 0}
+button{border:0;border-radius:40px;padding:15px 26px;font:700 16px Inter;cursor:pointer;background:var(--c);color:#fff;display:inline-flex;align-items:center;gap:8px}
+button.ghost{background:#ffffff1a}
+.small{font-size:12px;opacity:.7;line-height:1.5}
+.orbs{display:flex;gap:46px;align-items:center}
+.orb{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .08s}
+#oy{background:radial-gradient(circle at 35% 30%,#9aa0ff,var(--a) 60%,#2b2f9e);box-shadow:0 0 50px #5b60f088}
+#ou{background:radial-gradient(circle at 35% 30%,#ffb0a8,var(--c) 60%,#9e2b25);box-shadow:0 0 40px #ff5a4e66;width:80px;height:80px}
+#cap{min-height:70px;max-width:520px;font-size:17px;line-height:1.5}
+#st{font-size:13px;opacity:.75}
+.hide{display:none!important}
+#sb{width:100%;max-width:640px;text-align:left}
+.score{font:800 56px 'Inter Tight'}.pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.ok{background:#1f9d55}.bad{background:#c2410c}
+.box{background:#ffffff0d;border-radius:14px;padding:16px;margin:12px 0}
+.box h3{font-size:14px;margin-bottom:8px;color:#9aa0ff}
+.tr p{font-size:13px;margin:6px 0;line-height:1.5}.tr b{color:#9aa0ff}
+</style></head><body>
+<header><div class="logo"><i>Get</i><em>Sky</em>Ready</div><span class="tag">Gemini test · private</span></header>
+<main>
+ <div id="setup" class="card">
+  <h2 style="font:800 22px 'Inter Tight';margin-bottom:6px">Live interview with Yukti</h2>
+  <p class="small">Test page. Paste your Gemini API key once. It stays only in this browser on this device.</p>
+  <input id="key" type="password" placeholder="Gemini API key" autocomplete="off">
+  <select id="voice"><option value="Kore">Voice: Kore (firm, professional)</option><option value="Aoede">Voice: Aoede (warm)</option><option value="Leda">Voice: Leda (youthful)</option><option value="Zephyr">Voice: Zephyr (bright)</option></select>
+  <select id="model"><option value="">Finding Live models…</option></select>
+  <button id="go" style="margin-top:10px;width:100%;justify-content:center">🎙️ Start interview</button>
+  <p class="small" style="margin-top:10px">Use headphones for best results. The interview lasts about 8–10 minutes.</p>
+ </div>
+ <div id="live" class="hide" style="display:flex;flex-direction:column;align-items:center;gap:22px;width:100%">
+  <div id="st">Connecting…</div>
+  <div class="orbs"><div><div id="oy" class="orb">Yukti</div></div><div><div id="ou" class="orb">You</div></div></div>
+  <div id="cap"></div>
+  <div style="display:flex;gap:10px"><span id="tm" class="tag" style="font-size:14px">0:00</span></div>
+  <button id="end" class="ghost">End interview</button>
+ </div>
+ <div id="sb" class="hide"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const PROMPT=`You are Yukti, a senior cabin crew recruiter for a leading Indian airline (like IndiGo or Air India). You speak clear, polished English with a light British accent: calm, warm, professional, never rude.
+Run a realistic cabin crew interview, entirely by voice.
+- Start: greet the candidate, introduce yourself as Yukti, ask their name.
+- Ask exactly these 6 main questions, one at a time: 1) Tell me about yourself. 2) Why do you want to become cabin crew? 3) Describe a time you handled a difficult or angry person. 4) A passenger refuses to fasten their seatbelt during turbulence. What do you do? 5) How do you handle working long hours with people from different backgrounds? 6) Why should we select you?
+- After a weak or very short answer, ask at most one short follow-up. Keep your turns short (1–3 sentences). Never lecture during the interview.
+- Wait patiently for pauses; candidates may be nervous. If you hear your own voice echoed back, ignore it.
+- If the candidate goes silent or speaks Hindi, gently encourage them to answer in English.
+ENDING: after question 6, or if you receive the message END_EARLY, stop asking questions and give spoken feedback:
+- Say whether the interview was complete or incomplete and how many questions were answered.
+- Give a score as "X out of 10" based only on answers given.
+- 2 things they did well, 2 specific improvements, and one better sample line for their weakest answer.
+- Then thank them and say goodbye. Keep feedback under one minute.`;
+let ws,ctxIn,ctxOut,stream,proc,next=0,start=0,timer,LOG=[],curAI='',curU='',ended=false,lvlY=0,lvlU=0,ready=false;
+$('key').value=localStorage.getItem('gkey')||'';
+async function listModels(){const k=$('key').value.trim();if(!k)return;
+ try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+k);const j=await r.json();
+ const m=(j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes('bidiGenerateContent')).map(x=>x.name.replace('models/',''));
+ $('model').innerHTML=m.length?m.map(n=>`<option>${n}</option>`).join(''):'<option value="">No Live models found for this key</option>';
+ const pref=m.find(n=>/native-audio/.test(n))||m.find(n=>/live/.test(n));if(pref)$('model').value=pref;}catch(e){$('model').innerHTML='<option value="">Could not reach Gemini</option>'}}
+$('key').addEventListener('change',()=>{localStorage.setItem('gkey',$('key').value.trim());listModels()});listModels();
+const b64=buf=>{let s='',b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+function play(b){const bin=atob(b),n=bin.length/2,dv=new DataView(new ArrayBuffer(bin.length));for(let i=0;i<bin.length;i++)dv.setUint8(i,bin.charCodeAt(i));
+ const buf=ctxOut.createBuffer(1,n,24000),ch=buf.getChannelData(0);let pk=0;for(let i=0;i<n;i++){ch[i]=dv.getInt16(i*2,true)/32768;pk=Math.max(pk,Math.abs(ch[i]))}
+ lvlY=pk;const s=ctxOut.createBufferSource();s.buffer=buf;s.connect(ctxOut.destination);next=Math.max(next,ctxOut.currentTime);s.start(next);next+=buf.duration;srcs.push(s);s.onended=()=>srcs.splice(srcs.indexOf(s),1)}
+let srcs=[];
+function setup(fmt){const voice={voiceConfig:{prebuiltVoiceConfig:{voiceName:$('voice').value}}};
+ const s={model:'models/'+$('model').value,systemInstruction:{parts:[{text:PROMPT}]},inputAudioTranscription:{},outputAudioTranscription:{}};
+ if(fmt===0){s.generationConfig={responseModalities:['AUDIO'],speechConfig:voice}}else{s.responseModalities=['AUDIO'];s.speechConfig=voice}
+ return {setup:s}}
+function connect(fmt){const k=$('key').value.trim();
+ ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+k);
+ ws.onopen=()=>ws.send(JSON.stringify(setup(fmt)));
+ ws.onmessage=async e=>{const m=JSON.parse(typeof e.data==='string'?e.data:await e.data.text());
+  if(m.setupComplete){ready=true;$('st').textContent='Yukti is joining…';ws.send(JSON.stringify({realtimeInput:{text:'The candidate has joined. Please begin the interview now.'}}));start=Date.now();timer=setInterval(()=>{const s=(Date.now()-start)/1000|0;$('tm').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},500);return}
+  const sc=m.serverContent;if(!sc)return;
+  if(sc.interrupted){srcs.forEach(s=>{try{s.stop()}catch(_){}});srcs=[];next=0}
+  (sc.modelTurn?.parts||[]).forEach(p=>{if(p.inlineData?.data)play(p.inlineData.data)});
+  if(sc.outputTranscription?.text){curAI+=sc.outputTranscription.text;$('cap').textContent=curAI;$('st').textContent='Yukti is speaking'}
+  if(sc.inputTranscription?.text){if(curAI){LOG.push(['Yukti',curAI.trim()]);curAI=''}curU+=sc.inputTranscription.text;$('st').textContent='Listening…'}
+  if(sc.turnComplete){if(curU.trim()){LOG.splice(LOG.length,0);LOG.push(['You',curU.trim()]);curU=''}if(curAI.trim()){LOG.push(['Yukti',curAI.trim()]);curAI=''}$('st').textContent='Your turn — speak naturally';if(ended&&/goodbye|good luck|thank you/i.test((LOG.at(-1)||[])[1]||''))setTimeout(stop,2500)}};
+ ws.onclose=e=>{if(!ready&&fmt===0&&!ended){connect(1);return}
+  if(!ready){$('st').textContent='Could not connect: '+(e.reason||'check key / model');return}stop()};}
+async function begin(){if(!$('key').value.trim()||!$('model').value){alert('Paste your API key and wait for a model to appear.');return}
+ localStorage.setItem('gkey',$('key').value.trim());
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){alert('Please allow the microphone.');return}
+ $('setup').classList.add('hide');$('live').classList.remove('hide');
+ ctxOut=new AudioContext({sampleRate:24000});ctxIn=new AudioContext({sampleRate:16000});
+ const src=ctxIn.createMediaStreamSource(stream);proc=ctxIn.createScriptProcessor(2048,1,1);
+ proc.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);let pk=0;const pcm=new Int16Array(d.length);for(let i=0;i<d.length;i++){const v=Math.max(-1,Math.min(1,d[i]));pcm[i]=v*32767;pk=Math.max(pk,Math.abs(v))}lvlU=pk;
+  if(ready&&ws?.readyState===1)ws.send(JSON.stringify({realtimeInput:{audio:{data:b64(pcm.buffer),mimeType:'audio/pcm;rate=16000'}}}))};
+ src.connect(proc);proc.connect(ctxIn.destination);
+ (function anim(){$('oy').style.transform=`scale(${1+lvlY*.35})`;$('ou').style.transform=`scale(${1+lvlU*.6})`;lvlY*=.9;lvlU*=.85;if(!ended||ws)requestAnimationFrame(anim)})();
+ connect(0)}
+$('go').onclick=begin;
+$('end').onclick=()=>{if(!ended&&ws?.readyState===1){ended=true;ws.send(JSON.stringify({realtimeInput:{text:'END_EARLY: The candidate ended the interview early. Give the incomplete-interview feedback now, based only on answers given.'}}));$('end').textContent='End now, skip feedback'}else stop()};
+let stopped=false;
+function stop(){if(stopped)return;stopped=true;clearInterval(timer);try{ws&&ws.close()}catch(_){}try{proc.disconnect();stream.getTracks().forEach(t=>t.stop())}catch(_){}
+ if(curU.trim())LOG.push(['You',curU.trim()]);if(curAI.trim())LOG.push(['Yukti',curAI.trim()]);board()}
+function board(){$('live').classList.add('hide');const sb=$('sb');sb.classList.remove('hide');
+ const ai=LOG.filter(x=>x[0]==='Yukti').map(x=>x[1]),all=ai.join(' ');const sc=[...all.matchAll(/(\d{1,2})\s*(?:\/|out of)\s*10/gi)].pop();
+ const ans=LOG.filter(x=>x[0]==='You'&&x[1].split(' ').length>4).length,inc=/incomplete/i.test(all)||ended,secs=start?(Date.now()-start)/1000|0:0;
+ const r={d:new Date().toLocaleString(),score:sc?sc[1]:'–',inc,ans,secs};try{const h=JSON.parse(localStorage.getItem('gsg')||'[]');h.unshift(r);localStorage.setItem('gsg',JSON.stringify(h.slice(0,20)))}catch(_){}
+ sb.innerHTML=`<div class="box" style="text-align:center"><div class="small">Your score</div><div class="score">${r.score}<span style="font-size:22px;opacity:.6">/10</span></div>
+ <span class="pill ${inc?'bad':'ok'}">${inc?'Incomplete':'Complete'}</span> <span class="small">· ${ans} answers · ${(secs/60|0)}m ${secs%60}s</span></div>
+ <div class="box"><h3>Yukti's feedback</h3>${ai.slice(-3).map(t=>`<p style="margin:6px 0;line-height:1.55">${t}</p>`).join('')||'<p class="small">No feedback captured.</p>'}</div>
+ <div class="box tr"><h3>Transcript</h3>${LOG.map(x=>`<p><b>${x[0]}:</b> ${x[1]}</p>`).join('')}</div>
+ <div style="text-align:center"><button onclick="location.reload()">Practise again</button></div>`}
+</script></body></html>
