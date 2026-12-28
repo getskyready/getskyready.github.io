@@ -194,7 +194,6 @@ dialog{border-radius:24px}dialog::backdrop{background:#040c30b8}
    <div class="card"><div class="field"><label for="name">Your first name</label><input type="text" id="name" maxlength="40" required autocomplete="given-name"></div>
    <ul class="tips"><li>Answer the way you would to a real recruiter.</li><li>Use true stories from work, college or home.</li><li>If you need a moment to think, take it.</li></ul>
    <details id="dev" hidden><summary>Owner test settings</summary>
-    <div class="field"><label for="voice">Interviewer's voice</label><div class="voice"><select id="voice"><option value="Kore">Firm</option><option value="Sulafat">Warm</option><option value="Vindemiatrix">Gentle</option><option value="Despina">Smooth</option><option value="Gacrux">Mature</option><option value="Erinome">Clear</option></select><button type="button" class="btn line" id="hear">Listen</button></div><p class="help" id="hearmsg" role="status"></p></div>
     <div class="field"><label for="key">Gemini API key</label><input type="password" id="key" autocomplete="off"><p class="help">Saved only in this browser.</p></div>
     <div class="field"><label for="model">Live model</label><select id="model"><option value="">Add your key first</option></select></div>
    </details></div>
@@ -248,9 +247,11 @@ const THEMES={
  service:['turning around an upset customer','a nervous first-time flyer','a parent with a crying baby and annoyed neighbours','a passenger whose meal choice has run out','an elderly passenger who needs help but is embarrassed to ask','a time they had to say no to someone','two passengers arguing over a seat'],
  safety:['a passenger refusing to fasten the seat belt in turbulence','a passenger who seems drunk and wants more alcohol','someone still using a phone after being asked to switch to flight mode','noticing a colleague skip a safety step','a passenger who suddenly feels unwell'],
  team:['a disagreement with a colleague and how it ended','working with people from very different backgrounds','a colleague who is not doing their share','taking criticism from a senior','a mistake they made and what they changed'],
+  chat:['their home town and one thing they would change there','a close friend and what makes that friendship work','a film, book or show that stayed with them and why','a festival or family tradition they enjoy','a dish they can cook, explained step by step','someone they look up to and why','a hobby they have or want to learn','a recent trip or a place they want to visit','one habit they are trying to change','three words that describe them'],
+ view:['how AI may change everyday jobs','good and bad sides of social media','online shopping or going to a shop','one thing people can do for the environment','what success means to them','why learning another language helps','what good customer service means','living in a big city or a small town'],
  fit:['early mornings, night flights and festivals away from home','having a 4 am report time and being scared of oversleeping','adjusting to a new team and strict instructions in the first weeks','what grooming standards mean to them','staying polite when they are exhausted','where they see themselves in a few years','why they should be chosen over others']};
 function plan(){const used=store.get('gsused',[]),out=[];const take=(k,n)=>{const a=THEMES[k].slice().sort(()=>Math.random()-.5).sort((x,y)=>used.includes(x)-used.includes(y));out.push(...a.slice(0,n))};
- take('you',1);take('service',2);take('safety',2);take('team',1);take('fit',1);store.set('gsused',[...out,...used.filter(x=>!out.includes(x))].slice(0,18));return out}
+ take('you',1);take('chat',1);take('view',1);take('service',1);take('safety',1);take('team',1);take('fit',1);store.set('gsused',[...out,...used.filter(x=>!out.includes(x))].slice(0,30));return out}
 const MIND=`THE RECRUITER'S MINDSET
 Every question is really asking one thing: "What kind of person is this, and how would they behave with my passengers and crew when nobody is checking?" Words matter less than the attitude they reveal.
 What each kind of question secretly checks, what builds trust, and what raises doubt:
@@ -258,6 +259,7 @@ What each kind of question secretly checks, what builds trust, and what raises d
 - Upset, anxious or demanding passengers. Checks: patience, empathy, ego control. Trust: listens first, stays calm, names the feeling, apologises without blaming, offers a real alternative, follows up. Doubt: arguing, proving the passenger wrong, vague lines like "I will handle it", promising what they cannot give.
 - Safety and rule breaking. Checks: whether they stay polite AND firm. Trust: safety comes before comfort and service; explains the reason simply, asks again, tells the senior crew member early if it continues, who involves the captain when needed; reports honestly even about a friend. Doubt: letting it go to be nice, threatening, touching or forcing a passenger, handling something serious alone, or passing it to a senior without trying to speak first.
 - Teamwork, conflict, criticism, mistakes. Checks: humility and honesty in a small space with new colleagues each day. Trust: talks privately and respectfully, takes own share of blame, shows what changed. Doubt: blaming, gossip, "I have never had a conflict", "I have no weakness".
+- Everyday conversation (home town, friends, films, food, opinions). Checks: can they speak naturally with a stranger, think on the spot and keep going without preparation, as they must with passengers. Trust: a clear view, one or two real details, a reason, an easy finish. Doubt: one-line answers, freezing, lists with no detail, a learnt paragraph. There is no right opinion: judge how they explain it, never the opinion, background, region, religion or family.
 - Fit, grooming, routine. Checks: discipline and stamina. Trust: practical habits, sees grooming as respect and professionalism. Doubt: surprise at nights, holidays or strict standards.
 Strong answers usually have a short situation, what they personally did, and how it ended. A small true story from college, family or a part-time job is good enough for a fresher.
 HOW THEY COME ACROSS
@@ -280,7 +282,7 @@ ${MIND}
 HOW TO RUN IT
 - This is a timed conversation, not a fixed list. The app keeps time and tells you when to close. Never mention a number of questions or minutes, and never end on your own.
 - Begin with a short, friendly greeting by name and one light question to settle them, such as how their day is going. Respond to it like a person would, then invite them to introduce themselves. If they sound nervous, slow down, reassure them once and keep it a conversation, not an interrogation. Pick up from their answer whether they are a fresher or experienced, and which airline they want.
-- Then move naturally through themes like these, in whatever order the conversation suggests: ${plan().map((t,i)=>`(${i+1}) ${t}`).join('; ')}. If you run out, choose new cabin crew topics.
+- Then move naturally through themes like these, in whatever order the conversation suggests: ${plan().map((t,i)=>`(${i+1}) ${t}`).join('; ')}. This is practice for a FIRST airline interview, so ask why cabin crew and why that airline early on. First rounds in India also mix in everyday conversation to test confidence and fluency, so include some, but keep most of the time on the job. Treat everyday topics as a natural chat: pick up a detail they mention and ask about it. If you run out, choose new topics of either kind.
 - After each answer, silently decide what kind of person it suggests. Then say in ONE short, kind sentence how it came across, like a mentor letting them see through the recruiter's eyes. For example: "That tells me you stay calm, though I don't yet know what you would actually do." Say it freshly each time and be honest, not flattering.
 - Then ask ONE question. If the answer was vague, dig once into the same moment: what they said, what they did, or how it ended. If it was a stock line or sounded learnt, stay kind and ask for one real moment behind it, or a simple angle they could not have prepared. If it was strong, make the next one harder with a twist or a pull between two values, such as kindness against safety.
 - NEVER ask the same question twice. If they did not understand or you did not hear them, rephrase it once in simpler words, then move to a different topic.
@@ -293,7 +295,7 @@ CLOSING: only when a message starting with [CLOSE] arrives, stop interviewing. I
 /* ---------- lobby ---------- */
 let ctx,mic,cam,models=[],lvU=0,lvY=0,muted=false;
 const owner=()=>{if(TRIAL)return;$('dev').hidden=false;$('dev').open=true};if(/[?&]test\b/.test(location.search))owner();
-$('name').value=store.get('gsname','')||'';const vs=store.get('gsvoice2','');if(vs)$('voice').value=vs;$('voice').onchange=()=>store.set('gsvoice2',$('voice').value);
+$('name').value=store.get('gsname','')||'';
 if(!TRIAL)try{$('key').value=localStorage.getItem('gkey')||''}catch(_){}
 if(!$('key').value)owner();
 const ini=()=>{const n=clean($('name').value);document.querySelectorAll('.ini').forEach(e=>e.textContent=n?[...n][0].toUpperCase():'?');$('myname').textContent=n||'You'};
@@ -320,9 +322,6 @@ $('micb').onclick=()=>allowMic().catch(()=>{$('err').textContent='Your microphon
 function showCam(){for(const [v,n] of [['pv','pvno'],['sv','svno']]){$(v).srcObject=cam||null;$(v).hidden=!cam;$(n).hidden=!!cam}$('camb').textContent=cam?'Turn off':'Turn on'}
 $('camb').onclick=async()=>{if(cam){cam.getTracks().forEach(t=>t.stop());cam=null;return showCam()}try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280}}});showCam()}catch(_){$('err').textContent='Your camera is blocked or in use. You can still join without it.'}};
 function pcm(b64){const b=atob(b64),n=b.length>>1,f=ctx.createBuffer(1,Math.max(n,1),24000),c=f.getChannelData(0);let k=0;for(let i=0;i<n;i++){let v=b.charCodeAt(i*2)|b.charCodeAt(i*2+1)<<8;if(v>32767)v-=65536;c[i]=v/32768;k=Math.max(k,Math.abs(c[i]))}return{f,k}}
-$('hear').onclick=async()=>{const m=$('hearmsg'),b=$('hear');audio();b.disabled=true;m.textContent='Preparing a sample';try{await ready;const t=pick(/tts/).sort((a,b)=>/flash/.test(b)-/flash/.test(a));if(!t.length)throw Error('no voice preview model on this key');
-  const n=clean($('name').value);const j=await call(`models/${t[0]}:generateContent`,{contents:[{parts:[{text:`Read aloud in a calm, professional British accent: Hello${n?' '+n:''}, it's lovely to meet you. Take a breath, and tell me what drew you to a career in the skies.`}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:$('voice').value}}}}});
-  const d=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData)?.inlineData?.data;if(!d)throw Error('no audio came back');const s=ctx.createBufferSource();s.buffer=pcm(d).f;s.connect(ctx.destination);s.start();m.textContent=''}catch(e){m.textContent='Could not play a sample: '+e.message}b.disabled=false};
 
 /* ---------- live session ---------- */
 let S=null;
@@ -377,7 +376,7 @@ $('form').onsubmit=async e=>{e.preventDefault();const err=$('err');err.textConte
  if(TRIAL){$('go').disabled=true;$('go').textContent='Joining';try{PASS=await serve({action:'start'});$('go').disabled=false;$('go').textContent='Join interview';showLeft(PASS.left)}catch(x){$('go').disabled=false;$('go').textContent='Join interview';if(x.left===0)showLeft(0);err.textContent=x.message;return}}
  else if(!$('key').value.trim()||!$('model').value){owner();err.textContent=err.textContent||'Add your Gemini API key in Test settings.';return $('key').focus()}
  store.set('gsname',name);
- S=new Session({name,dur:PLAN.minutes,voice:TRIAL?'Kore':$('voice').value,model:TRIAL?PASS.model:$('model').value,key:$('key').value.trim(),token:PASS.token,session:PASS.session});
+ S=new Session({name,dur:PLAN.minutes,voice:'Autonoe',model:TRIAL?PASS.model:$('model').value,key:$('key').value.trim(),token:PASS.token,session:PASS.session});
  $('lobby').hidden=true;$('room').hidden=false;$('cap').textContent='';$('tm').textContent=S.c.dur+':00';S.open()};
 $('mute').onclick=()=>{muted=!muted;mic?.getAudioTracks().forEach(t=>t.enabled=!muted);$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-pressed',muted);$('mute').querySelector('.t').textContent=muted?'Unmute':'Mute'};
 $('cc').onclick=()=>{const h=$('cap').hidden=!$('cap').hidden;$('cc').classList.toggle('off',h);$('cc').setAttribute('aria-pressed',!h)};
