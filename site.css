@@ -25,7 +25,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--indigo);outline-offset:4p
 .nav.solid .btn{opacity:1;pointer-events:auto;transform:none}
 
 /* flight */
-.flight{height:480vh;background:var(--wall)}
+.flight{height:520vh;background:var(--wall)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--wall)}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pin::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(#f5f4fb00,#f5f4fb);opacity:var(--fade,0);pointer-events:none}
@@ -36,6 +36,12 @@ a{color:inherit}:focus-visible{outline:3px solid var(--indigo);outline-offset:4p
 .hero h1,.hero p,.hero .cta{animation:in 900ms var(--out) both}.hero p{animation-delay:90ms}.hero .cta{animation-delay:170ms}
 @keyframes in{from{opacity:0;transform:translateY(18px)}}
 .lines p{position:absolute;left:24px;right:24px;top:40%;transform:translateY(-50%);text-align:center;color:#fff;font-weight:700;font-size:clamp(34px,6vw,88px);line-height:1.04;letter-spacing:-.045em;opacity:0;text-shadow:0 2px 40px #1b215088;will-change:opacity,transform}
+
+.lines p{text-wrap:balance}.lines [data-l="4"]{max-width:17ch;margin-inline:auto}
+.lines [data-l="2"]{padding-inline:4px}
+.more{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:26px;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.2}.more svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.500s var(--io) infinite alternate}
+@keyframes nudge{from{transform:translateY(-3px)}to{transform:translateY(5px)}}
+.lines b{display:inline-block;font-weight:800;font-size:1.28em;margin-top:.22em;letter-spacing:-.03em}
 
 /* answers */
 .answers{padding:120px 0 150px;background:var(--cloud)}
@@ -132,9 +138,9 @@ footer{background:var(--ink);color:#c4c6ea;padding:46px 0 60px;font-size:15px;--
 @media(max-width:900px){
  body{font-size:17px}.wrap{width:calc(100% - 40px)}
  .logo{width:142px}.nav{padding:16px 20px}.nav .btn{display:none}
- .flight{height:430vh}
+ .flight{height:480vh}
  .hero{left:20px;right:20px;width:auto;top:max(74px,9.500svh);bottom:max(20px,env(safe-area-inset-bottom));transform:none;display:flex;flex-direction:column}
- .hero h1{font-size:clamp(33px,9.300vw,44px)}.hero p{font-size:16px;line-height:1.5;margin-top:14px}
+ .hero h1{font-size:clamp(33px,9.300vw,44px)}.hero p{font-size:16px;line-height:1.5;margin-top:14px;text-wrap:pretty}
  .cta{margin-top:auto;gap:2px;flex-direction:column;align-items:stretch;text-align:center}
  .answers{padding:80px 0 90px}.try{grid-template-columns:1fr;margin:36px -8px 0;border-radius:26px}.ask{padding:28px 22px}.q{font-size:22px;margin-bottom:20px}.opts button{padding:16px 18px;font-size:16px}
  .heard{padding:30px 24px 32px;min-height:400px}.bars div{grid-template-columns:1fr;gap:7px}
@@ -152,5 +158,6 @@ footer{background:var(--ink);color:#c4c6ea;padding:46px 0 60px;font-size:15px;--
 /* report cards keep the verdict readable */
 .stack{height:800px}.s1{height:570px}.s2{top:425px;margin-left:0}.s4{top:640px;margin-left:-280px}
 .fine{font-weight:600}
-@media(max-width:900px){.stack{height:664px}.s1{height:450px}.s1 p{font-size:17px;max-width:210px}.s2{top:312px;margin-left:-112px}.s4{top:502px;margin-left:-166px}.lines p{font-size:clamp(24px,7vw,40px);left:16px;right:16px;letter-spacing:-.04em}}
+@media(max-width:900px){.stack{height:664px}.s1{height:450px}.s1 p{font-size:17px;max-width:210px}.s2{top:312px;margin-left:-112px}.s4{top:502px;margin-left:-166px}.lines p{font-size:clamp(24px,7vw,40px);left:16px;right:16px;letter-spacing:-.04em}.lines [data-l="2"]{font-size:clamp(22px,6.600vw,38px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:1ms!important}.flight{height:auto}.pin{position:relative}.lines{display:none}}
+@media(max-width:900px) and (max-height:640px){.hero{top:64px;bottom:10px}.hero h1{font-size:29px}.hero p{font-size:15px;line-height:1.42;margin-top:9px}.hero .btn{min-height:52px}.hero .link{padding:8px 0}}
