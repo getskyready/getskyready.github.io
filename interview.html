@@ -245,7 +245,7 @@ const PLAN={minutes:5,bonus:3};
 const SERVER='https://avdfngxmwvplhxefgaqo.supabase.co/functions/v1/interview';
 const TRIAL=(()=>{const m=location.hash.match(/^#t=([\w-]{20,64})$/);try{if(m){localStorage.setItem('gstrial',m[1]);history.replaceState(null,'',location.pathname+location.search)}return /[?&]test\b/.test(location.search)?'':m?m[1]:localStorage.getItem('gstrial')||''}catch(_){return m?m[1]:''}})();
 const serve=async o=>{const r=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:TRIAL,...o})}).catch(()=>{throw Error('No connection. Check your internet and try again.')});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error||'Please try again.'),{left:j.left});return j};
-const showLeft=n=>{$('tag').textContent=n>0?`Trial: ${n} interview${n===1?'':'s'} left`:'Trial finished';if(n<=0){$('go').disabled=true;$('go').textContent='No interviews left'}};
+const showLeft=n=>{$('tag').textContent=n>0?`${n} interview${n===1?'':'s'} left`:'All interviews used';if(n<=0){$('go').disabled=true;$('go').textContent='No interviews left'}};
 /* ---------- question themes: a fresh mix each session ---------- */
 const THEMES={
  you:['what drew them to this career and what they did before','what friends or colleagues would say about them','what they think a cabin crew day is really like','a personal achievement they are proud of','which airline they want and why it suits them'],
@@ -312,7 +312,7 @@ const ini=()=>{const n=clean($('name').value);document.querySelectorAll('.ini').
 $('name').oninput=ini;ini();
 async function call(path,body,key=$('key').value.trim()){if(TRIAL)return serve({action:'write',session:PASS.session,kind:body.generationConfig.temperature===0?'judge':'report',text:body.contents[0].parts[0].text});const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'x-goog-api-key':key,...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error?.message||'Gemini returned error '+r.status);return j}
 let PASS={},REC=false;
-async function loadModels(){if(TRIAL){try{const j=await serve({action:'status'});REC=!!j.rec;$('agree').hidden=!REC;showLeft(j.left)}catch(e){$('err').textContent=e.message;$('tag').textContent='Trial'}return}if(!$('key').value.trim())return;try{models=(await call('models?pageSize=1000')).models||[];
+async function loadModels(){if(TRIAL){try{const j=await serve({action:'status'});REC=!!j.rec;$('agree').hidden=!REC;showLeft(j.left)}catch(e){$('err').textContent=e.message;$('tag').textContent='Practice room'}return}if(!$('key').value.trim())return;try{models=(await call('models?pageSize=1000')).models||[];
   const live=models.filter(m=>(m.supportedGenerationMethods||[]).includes('bidiGenerateContent')).map(m=>m.name.replace('models/','')).filter(n=>!/translate|transcribe|robotics|thinking/.test(n));
   $('model').innerHTML=live.map(n=>`<option>${esc(n)}</option>`).join('')||'<option value="">No live models on this key</option>';
   const p=live.find(n=>n==='gemini-3.8-live')||live.find(n=>/-live$/.test(n))||live[0];if(p)$('model').value=p;$('err').textContent=''}
