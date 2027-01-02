@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>You’re in | GetSkyReady</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<link rel="preload" href="mont.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mont;src:url(mont-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+20A0-20CF}
+@font-face{font-family:Mont;src:url(mont.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
+:root{color-scheme:light;--ink:#0b1a4a;--soft:#4a5a86;--line:#c9d6f3;--blue:#1f49e0;--coral:#ff5a3c;--pale:#eef3fe;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{overflow-x:clip}body{overflow-x:clip;font:500 17px/1.55 Mont,system-ui,sans-serif;color:var(--ink);background:linear-gradient(#1a3fc600 15%,#1a3fc6 62%) fixed,#1a3fc6 url(blue-sky.webp) center top/cover fixed no-repeat;min-height:100dvh}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.1;font-weight:800;text-wrap:balance}button{font:inherit}
+:focus-visible{outline:3px solid #ffb09f;outline-offset:3px}
+.w{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{padding-top:22px;padding-bottom:22px}.top .logo{display:block;width:204px;height:auto;--l1:#ff9b8a;--l2:#a9c2ff;--l3:#fff}
+.btn{display:grid;place-items:center;width:100%;min-height:60px;padding:14px 22px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-weight:800;font-size:18px;line-height:1.25;text-align:center;text-decoration:none;letter-spacing:-.01em;cursor:pointer;transition:transform 160ms var(--out),background-color 180ms ease}
+.btn:active{transform:scale(.98)}.btn.c{background:var(--coral);color:var(--ink)}
+@media(hover:hover){.btn:hover{background:#1a3fc6}.btn.c:hover{background:#ff7559}}
+.in{color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:40px;align-items:center;padding-top:26px;padding-bottom:54px}
+.in h1{font-size:54px}.in p{color:#e4ecff;margin-top:12px;max-width:40ch}.in .btn{background:#fff;color:var(--ink)}
+.pl{width:112%;height:auto;justify-self:end;margin:-30px -60px -20px 0;filter:drop-shadow(0 26px 26px #07144680)}.in .mail{font-size:15px;margin:14px 0 0;max-width:none}
+.card{background:#fff;border-radius:26px;box-shadow:0 34px 60px -30px #071446;overflow:hidden}
+.of{padding:44px 44px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end}
+.of h2{font-size:42px;max-width:15ch}.of p{max-width:54ch;grid-column:1}.pr{grid-column:2;grid-row:1/3;text-align:right}.pr b{display:block;font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1}.pr span{font-size:15px;color:var(--soft);font-weight:600}
+.wk{border-top:3px dashed var(--line);border-bottom:3px dashed var(--line);background:var(--pale);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;position:relative}
+.wk li{padding:26px 22px 28px}.wk li+li{border-left:3px dashed var(--line)}.wk span{font-weight:700;font-size:15px;color:var(--blue)}.wk h3{font-size:21px;margin:6px 0 8px}.wk p{font-size:15px;line-height:1.5}
+.wk li:last-child{background:var(--blue);color:#fff}.wk li:last-child span{color:#ffc4b8}
+.bt{padding:30px 44px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:40px;align-items:center}
+.bt ul{padding:0;list-style:none;display:grid;gap:10px;font-weight:600}.bt li{padding-left:30px;position:relative}.bt li:before{content:"";position:absolute;left:3px;top:7px;width:14px;height:7px;border-left:2.5px solid var(--coral);border-bottom:2.5px solid var(--coral);transform:rotate(-45deg)}
+.skip{display:block;text-align:center;padding:14px 0 0;font-weight:700;font-size:16px;color:var(--blue);text-underline-offset:4px}
+.msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff0ec;color:#8f1f0b;font-size:15px;font-weight:600}
+.nt{margin:0 44px 30px;padding:18px 20px;border-radius:16px;background:#fff0ec}.nt b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em}.nt span{display:block;margin-top:4px}
+.vid{grid-column:1/3;aspect-ratio:16/9;border-radius:22px;background:#0b1f6b;border:2px dashed #a9c2ff;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:16px;font-weight:700}.vid i{width:64px;height:64px;border-radius:50%;background:var(--coral);display:grid;place-items:center}.vid i:before{content:"";border-left:20px solid var(--ink);border-block:12px solid transparent;margin-left:6px}
+.nv{background:#0b1a4a;margin-top:56px}.qa{color:#fff;padding-top:52px;padding-bottom:64px}.qa h2{font-size:32px}.qa dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin-top:22px}.qa dt{font-weight:800;font-size:18px}.qa dd{margin:6px 0 0;color:#e4ecff}
+.qa .btn{max-width:380px;margin-top:34px}.fine{font-size:14px;color:#dbe5ff;margin-top:22px;max-width:76ch}
+.pv{background:#ffd54a;color:var(--ink);font-size:14px;font-weight:700;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center}.pv button{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:none;color:inherit;font-weight:700;cursor:pointer}.pv button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:820px){body{font-size:16px}.w{padding:0 16px}.top{padding-top:14px;padding-bottom:10px}.top .logo{width:178px}
+.in{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:8px;padding-bottom:28px}.in h1{font-size:36px}.pl{order:-1;width:48%;margin:-52px -22px -6px 0;filter:none}
+.card{border-radius:22px}.of{grid-template-columns:minmax(0,1fr);padding:28px 20px 22px}.of h2{font-size:32px}.pr{grid-column:1;grid-row:auto;text-align:left;display:flex;gap:10px;align-items:baseline}.pr b{font-size:42px}
+.wk{grid-template-columns:minmax(0,1fr)}.wk li{padding:18px 20px}.wk li+li{border-left:0;border-top:3px dashed var(--line)}.wk p{font-size:16px}
+.bt{grid-template-columns:minmax(0,1fr);padding:24px 20px 26px;gap:22px}.nt{margin:0 20px 22px}.vid{grid-column:1}.qa h2{font-size:27px}
+.qa{padding-top:40px;padding-bottom:48px}.qa dl{grid-template-columns:minmax(0,1fr);gap:20px}.qa .btn{max-width:none}}
+.how{color:#fff;padding-bottom:56px}.how h2{font-size:34px}.how ol{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 26px;counter-reset:h}.how li{counter-increment:h;border-top:3px dashed #a9c2ff8c;padding-top:16px}.how li:before{content:counter(h);font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:1;color:#ffb4a6}.how h3{font-size:19px;margin-top:8px}.how p{color:#e4ecff;font-size:16px;margin-top:6px}
+.plus{display:flex;align-items:center;gap:22px;margin:0 44px 32px;color:var(--ink)}.plus div{flex:1;background:var(--pale);border-radius:18px;padding:18px 22px}.plus b{display:block;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.04em;color:var(--blue)}.plus span{font-weight:600}.plus i{font:800 34px/1 Mont;color:var(--coral)}
+@media(max-width:820px){.how{padding-bottom:36px}.how h2{font-size:27px}.how ol{grid-template-columns:1fr;margin-top:16px}.how li{display:grid;grid-template-columns:40px 1fr;padding:14px 0}.how li:before{grid-row:1/3}.how h3{margin:3px 0 0}.plus{margin:0 20px 22px;gap:10px}.plus div{padding:14px}.plus b{font-size:27px}.plus span{display:block;font-size:14px;line-height:1.35}.plus i{font-size:26px}}
+.top .logo{margin-inline:auto}.in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;position:relative;gap:28px}.in p{margin-inline:auto}.in .vid{grid-column:1;width:100%}.in .btn{max-width:420px;margin-inline:auto}.in>div:last-child{width:100%}.pl{position:absolute;right:0;top:-92px;width:210px;margin:0}
+.how h2,.of,.qa h2,.qa .fine{text-align:center}.of{grid-template-columns:minmax(0,1fr);justify-items:center}.of h2{max-width:20ch}.of p{text-align:center}.pr{grid-column:1;grid-row:auto;text-align:center}.qa .btn,.qa .fine{margin-inline:auto}.plus{align-items:stretch;text-align:center}.plus i{align-self:center}
+@media(max-width:820px){.pl{width:104px;right:-22px;top:-60px}.in{gap:20px}.pr{justify-content:center}}
+/* lock */
+.vid{position:relative;overflow:hidden;border:0;padding:0;display:block;box-shadow:0 34px 60px -30px #071446}.vid video{width:100%;height:100%;display:block}.vid button{position:absolute;inset:0;width:100%;border:0;background:none;color:#fff;font-weight:800;font-size:18px;display:grid;place-content:center;justify-items:center;gap:14px;cursor:pointer;padding:16px}.vid button i{width:72px;height:72px}.vid button{background:linear-gradient(#0b1a4a33,#0b1a4a99)}.vid button span{text-shadow:0 2px 12px #071446}
+.btn.room span{display:flex;align-items:center;justify-content:center;gap:10px;position:relative}.btn.room svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.btn.room rect{fill:currentColor;stroke:none}.sh{transform-origin:16.5px 11px;transform:translateY(-3px);transition:transform 350ms var(--out)}
+.in .btn.lock{background:linear-gradient(#a9c2ff,#a9c2ff) left/var(--w,0%) 100% no-repeat,#dbe5ff;color:#33437a;transition:background-size 900ms linear}.lock .sh{transform:none}
+.in .lk{font-weight:700;font-size:16px;margin-top:12px;max-width:none;color:#fff}.in .mail{margin-top:4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}.late:not([hidden]){animation:up 600ms var(--out)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<header class="w top"><img class="logo" src="logo-dark.svg" alt="GetSkyReady" width="400" height="95"></header>
+<main>
+<section class="w in"><div><h1 id="hi">Congratulations, you’re in.</h1><p id="got">Your 3 live interviews are ready. You have 30 days to use them.</p></div>
+<img class="pl" src="plane.webp" alt="" width="900" height="313">
+<div class="vid" id="vid"><button type="button" id="play"><i></i><span>Tap to watch with sound</span></button></div>
+<div><a class="btn room lock" id="main" role="button" tabindex="0" aria-disabled="true" aria-describedby="lk"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sh" d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/></svg>Open my interview room</span></a><p class="lk" id="lk">Watch the video to unlock</p><p class="sr" id="sr" role="status"></p><p class="mail">We’re emailing you the same link. Can’t see it? Check your spam and Promotions tabs too.</p></div></section>
+
+<section class="w how"><h2>Here’s how it works</h2><ol><li><h3>Open your room</h3><p>Sit somewhere quiet, put your earphones in and say hello.</p></li><li><h3>Just talk</h3><p>The AI recruiter listens and asks the next question. It takes about 5 minutes.</p></li><li><h3>Read your report</h3><p>See your score, how each answer came across and a stronger way to say it.</p></li><li><h3>Go again</h3><p>Fix one thing, take the next interview and see what changed.</p></li></ol></section>
+
+<div class="nv"><section class="w qa"><h2>Before you start</h2><dl>
+<div><dt>Do I have to start now?</dt><dd>No. You have 30 days. Open the link in our email whenever you’re ready.</dd></div>
+<div><dt>My English is weak. Will I manage?</dt><dd>Yes. Speak the way you normally do. The report shows you what to work on.</dd></div>
+<div><dt>Can I use my phone?</dt><dd>Yes. Allow the microphone when it asks, and use earphones if you have them.</dd></div>
+<div><dt>Something isn’t working?</dt><dd>Reply to our email and we’ll help you.</dd></div></dl>
+<p class="fine">Practice and feedback only, not a job guarantee. GetSkyReady is not linked to any airline.</p></section></div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),all=(s,f)=>document.querySelectorAll(s).forEach(f);
+const live=/(^|\.)getskyready\.com$/.test(location.hostname),h=new URLSearchParams(location.hash.slice(1)),code=/^[\w-]{20,64}$/.test(h.get('t')||'')?h.get('t'):'';
+let name='';try{name=JSON.parse(localStorage.getItem('gsname'))||''}catch(_){}
+if(name)$('hi').textContent=`Congratulations, ${name}. You’re in.`;
+/* up = she also bought the 777 Upgrade */
+const draw=up=>{
+ $('got').textContent=up?'Your 8 live interviews and your 15-minute call are confirmed. Reply to our email with 2 or 3 times for the call.':'Your 3 live interviews are ready. You have 30 days to use them.';
+};
+draw(h.get('up')==='1');
+/* ---- the lock: her room and the offer open together after UNLOCK seconds really watched ---- */
+const WISTIA='',VIDEO='welcome.mp4',UNLOCK=36,room='interview'+(code?'#t='+code:''),key='gsw'+code.slice(-8),B=$('main');
+let w=0,open=false;if(live)try{w=Number(localStorage.getItem(key))||0}catch(_){}
+const mm=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const unlock=say=>{if(open)return;open=true;B.classList.remove('lock');B.removeAttribute('aria-disabled');B.removeAttribute('role');B.removeAttribute('tabindex');all('.room',a=>{a.href=room;});all('.late',x=>x.hidden=false);$('lk').textContent='Unlocked. Your room is open.';if(say)$('sr').textContent='Your interview room is unlocked.'};
+const add=d=>{w+=d;B.style.setProperty('--w',Math.min(100,w/UNLOCK*100)+'%');if(live)try{localStorage.setItem(key,Math.round(w))}catch(_){}if(w>=UNLOCK)unlock(true);else if(!open)$('lk').textContent=w?'Opens in '+mm(UNLOCK-w):'Watch the video to unlock. It opens in '+mm(UNLOCK)+'.'};
+let start=()=>{};
+/* the real page plays her video from Wistia; the preview uses a small copy of the same video */
+if(live&&WISTIA){let V=null,want=false,last=0,seen=-1;const e=document.createElement('div');e.className='wistia_embed wistia_async_'+WISTIA+' videoFoam=false playerColor=1f49e0 playsinline=true';e.style.cssText='position:absolute;inset:0;width:100%;height:100%';$('vid').prepend(e);
+ const rescue=()=>{if(!V){unlock(true);$('play').hidden=true}}; /* a video that can't load must never lock out a paid buyer */
+ const play=()=>{V.volume(1);V.play();setTimeout(()=>{$('play').hidden=true},250)};start=()=>{if(V)play();else{want=true;$('play').querySelector('span').textContent='Loading your video'}};
+ (window._wq=window._wq||[]).push({id:WISTIA,onReady:v=>{V=v;v.bind('play',()=>{$('play').hidden=true});v.bind('seek',t=>{last=t});
+  /* dragging ahead does not count, only time that really played */
+  v.bind('timechange',t=>{const d=t-last;last=t;if(d>0&&d<2)add(d);const k=Math.floor(t/v.duration()*10)*10;if(window.gsr&&k!==seen){seen=k;window.gsr('watch',undefined,k)}});v.bind('end',()=>unlock(true));if(want)play()}});
+ const c=document.createElement('script');c.async=true;c.src='https://fast.wistia.net/assets/external/E-v1.js';c.onerror=rescue;document.head.append(c);setTimeout(rescue,15000);
+ $('vid').style.background='#0b1a4a url(welcome.webp) center/cover'}
+else if(VIDEO){const v=document.createElement('video');Object.assign(v,{src:VIDEO,playsInline:true,preload:'metadata',poster:'welcome.webp'});$('vid').prepend(v);let last=0;
+ /* dragging ahead does not count, only time that really played */
+ v.ontimeupdate=()=>{const d=v.currentTime-last;last=v.currentTime;if(d>0&&d<1.5&&!v.seeking)add(d)};v.onseeking=()=>{last=v.currentTime};v.onended=()=>unlock(true);
+ v.onerror=()=>unlock(true); /* a broken video must never lock out a paid buyer */
+ start=()=>{$('play').hidden=true;v.controls=true;v.muted=false;v.play().catch(()=>{$('play').hidden=false})};setTimeout(()=>{if(v.readyState<1)unlock(true)},15000)}
+else if(live)unlock();
+else{let t=0;start=()=>{clearInterval(t);$('play').querySelector('span').textContent='Pretend video playing. Your real one goes here.';t=setInterval(()=>{add(1);if(open)clearInterval(t)},1000)}}
+$('play').onclick=()=>start();add(0);
+const nudge=e=>{if(open)return;e.preventDefault();$('vid').scrollIntoView({block:'center',behavior:'smooth'});start()};B.addEventListener('click',nudge);B.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')nudge(e)});
+
+}</script></body></html>
