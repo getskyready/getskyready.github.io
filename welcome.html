@@ -28,7 +28,7 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.1;font-weight:800;text-wrap:balance
 .bt{padding:30px 44px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:40px;align-items:center}
 .bt ul{padding:0;list-style:none;display:grid;gap:10px;font-weight:600}.bt li{padding-left:30px;position:relative}.bt li:before{content:"";position:absolute;left:3px;top:7px;width:14px;height:7px;border-left:2.5px solid var(--coral);border-bottom:2.5px solid var(--coral);transform:rotate(-45deg)}
 .skip{display:block;text-align:center;padding:14px 0 0;font-weight:700;font-size:16px;color:var(--blue);text-underline-offset:4px}
-.msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff0ec;color:#8f1f0b;font-size:15px;font-weight:600}
+.msg.ok{background:#e4f6ea!important;color:#0d5229!important}.buy:disabled{opacity:.7}.msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff0ec;color:#8f1f0b;font-size:15px;font-weight:600}
 .nt{margin:0 44px 30px;padding:18px 20px;border-radius:16px;background:#fff0ec}.nt b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em}.nt span{display:block;margin-top:4px}
 .vid{grid-column:1/3;aspect-ratio:16/9;border-radius:22px;background:#0b1f6b;border:2px dashed #a9c2ff;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:16px;font-weight:700}.vid i{width:64px;height:64px;border-radius:50%;background:var(--coral);display:grid;place-items:center}.vid i:before{content:"";border-left:20px solid var(--ink);border-block:12px solid transparent;margin-left:6px}
 .nv{background:#0b1a4a;margin-top:56px}.qa{color:#fff;padding-top:52px;padding-bottom:64px}.qa h2{font-size:32px}.qa dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin-top:22px}.qa dt{font-weight:800;font-size:18px}.qa dd{margin:6px 0 0;color:#e4ecff}
@@ -64,12 +64,22 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.1;font-weight:800;text-wrap:balance
 
 <section class="w how"><h2>Here’s how it works</h2><ol><li><h3>Open your room</h3><p>Sit somewhere quiet, put your earphones in and say hello.</p></li><li><h3>Just talk</h3><p>The AI recruiter listens and asks the next question. It takes about 5 minutes.</p></li><li><h3>Read your report</h3><p>See your score, how each answer came across and a stronger way to say it.</p></li><li><h3>Go again</h3><p>Fix one thing, take the next interview and see what changed.</p></li></ol></section>
 
-<div class="nv"><section class="w qa"><h2>Before you start</h2><dl>
-<div><dt>Do I have to start now?</dt><dd>No. You have 30 days. Open the link in our email whenever you’re ready.</dd></div>
-<div><dt>My English is weak. Will I manage?</dt><dd>Yes. Speak the way you normally do. The report shows you what to work on.</dd></div>
-<div><dt>Can I use my phone?</dt><dd>Yes. Allow the microphone when it asks, and use earphones if you have them.</dd></div>
-<div><dt>Something isn’t working?</dt><dd>Reply to our email and we’ll help you.</dd></div></dl>
-<p class="fine">Practice and feedback only, not a job guarantee. GetSkyReady is not linked to any airline.</p></section></div>
+<div class="w late" hidden><section class="card" id="coach" aria-labelledby="ch">
+<div class="of"><h2 id="ch">Want real cabin crew to get you ready?</h2><p>Your report shows you what to fix. She helps you fix it. For 30 days, a working cabin crew member goes through your reports, tells you honestly how your answers sound, and prepares you one to one.</p><div class="pr"><b>₹1,500</b><span>for all 30 days</span></div></div>
+<p class="nt" id="nt" hidden><b>Already have your 15-minute call? Keep it.</b><span>That call shows you what to fix. Coaching gives you 4 more calls and 5 more interviews to fix it together.</span></p>
+<div class="plus"><div><b>5 more</b><span>live AI interviews</span></div><i>+</i><div><b>4 calls</b><span>one to one with cabin crew</span></div></div>
+<ol class="wk"><li><span>Week 1</span><h3>Find what’s holding you back</h3><p>She goes through your interview reports with you and picks the three things to work on first.</p></li><li><span>Week 2</span><h3>Build answers that sound like you</h3><p>You turn your own real moments into clear answers. Nothing to memorise.</p></li><li><span>Week 3</span><h3>Speak and look the part</h3><p>Clear English, your CV, grooming, and what to do when your mind goes blank.</p></li><li><span>Week 4</span><h3>Face a full mock interview</h3><p>She plays the recruiter. You leave with a short list to go over before the real day.</p></li></ol>
+<div class="bt"><ul><li>5 more live AI interviews, each with a report</li><li>4 personal calls, 20 minutes each</li><li>Help with your English, answers, CV and grooming</li><li>One practice task after every call</li><li>Send your questions between calls and get a reply within 2 days</li><li>The same person with you from week 1 to week 4</li></ul><div><button class="btn c buy">Get me fully ready for ₹1,500</button><p class="msg" role="status" hidden></p><a class="skip room" href="interview">No thanks, open my interview room</a></div></div>
+</section>
+</div>
+
+<div class="nv late" hidden><section class="w qa"><h2>Before you decide</h2><dl>
+<div><dt>When does it start?</dt><dd>On the day of your first call. After you pay, reply to our email with 2 or 3 times that suit you. Your 5 extra interviews are added straight away.</dd></div>
+<div><dt>What if her flight clashes with my call?</dt><dd>She’s working crew, so it can happen. We’ll move the call, and you won’t lose it.</dd></div>
+<div><dt>My English is weak. Will I manage?</dt><dd>Yes. Speak the way you normally do. Making your English clearer is part of the work.</dd></div>
+<div><dt>Will this get me selected?</dt><dd>Nobody can promise that, and airlines have their own rules. What you get is honest help with how you prepare and answer.</dd></div></dl>
+<a class="btn room" href="interview" style="background:#fff;color:var(--ink)">Open my interview room</a>
+<p class="fine">Coaching is one payment of ₹1,500 with no auto-renewal. No refunds, but a failed or duplicate payment is returned. By paying you agree to our <a href="terms" style="color:inherit">terms</a>. This is practice and guidance only, not a job guarantee. GetSkyReady is not linked to any airline.</p></section></div>
 </main>
 <script>{
 const $=i=>document.getElementById(i),all=(s,f)=>document.querySelectorAll(s).forEach(f);
@@ -79,13 +89,13 @@ if(name)$('hi').textContent=`Congratulations, ${name}. You’re in.`;
 /* up = she also bought the 777 Upgrade */
 const draw=up=>{
  $('got').textContent=up?'Your 8 live interviews and your 15-minute call are confirmed. Reply to our email with 2 or 3 times for the call.':'Your 3 live interviews are ready. You have 30 days to use them.';
-};
+ $('nt').hidden=!up};
 draw(h.get('up')==='1');
 /* ---- the lock: her room and the offer open together after UNLOCK seconds really watched ---- */
-const WISTIA='',VIDEO='welcome.mp4',UNLOCK=36,room='interview'+(code?'#t='+code:''),key='gsw'+code.slice(-8),B=$('main');
+const WISTIA='4lrplc3wm7',VIDEO='welcome.mp4',UNLOCK=80,room='interview'+(code?'#t='+code:''),key='gsw'+code.slice(-8),B=$('main');
 let w=0,open=false;if(live)try{w=Number(localStorage.getItem(key))||0}catch(_){}
 const mm=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-const unlock=say=>{if(open)return;open=true;B.classList.remove('lock');B.removeAttribute('aria-disabled');B.removeAttribute('role');B.removeAttribute('tabindex');all('.room',a=>{a.href=room;});all('.late',x=>x.hidden=false);$('lk').textContent='Unlocked. Your room is open.';if(say)$('sr').textContent='Your interview room is unlocked.'};
+const unlock=say=>{if(open)return;open=true;B.classList.remove('lock');B.removeAttribute('aria-disabled');B.removeAttribute('role');B.removeAttribute('tabindex');all('.room',a=>{a.href=room});all('.late',x=>x.hidden=false);$('lk').textContent='Unlocked. Your room is open.';if(say)$('sr').textContent='Your interview room is unlocked.'};
 const add=d=>{w+=d;B.style.setProperty('--w',Math.min(100,w/UNLOCK*100)+'%');if(live)try{localStorage.setItem(key,Math.round(w))}catch(_){}if(w>=UNLOCK)unlock(true);else if(!open)$('lk').textContent=w?'Opens in '+mm(UNLOCK-w):'Watch the video to unlock. It opens in '+mm(UNLOCK)+'.'};
 let start=()=>{};
 /* the real page plays her video from Wistia; the preview uses a small copy of the same video */
@@ -107,4 +117,24 @@ else{let t=0;start=()=>{clearInterval(t);$('play').querySelector('span').textCon
 $('play').onclick=()=>start();add(0);
 const nudge=e=>{if(open)return;e.preventDefault();$('vid').scrollIntoView({block:'center',behavior:'smooth'});start()};B.addEventListener('click',nudge);B.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')nudge(e)});
 
+/* ---- coaching: one tap. Her details come from the order she just paid, so she types nothing ---- */
+const API='https://avdfngxmwvplhxefgaqo.supabase.co/functions/v1/pay',BUY=document.querySelector('.buy'),M=BUY.nextElementSibling,CK='gscoach'+code.slice(-8);
+const box={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
+const call=async b=>{let r;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}catch(_){throw Error('No connection. Check your internet and try again.')}const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error||'Something went wrong. Please try again.'),{status:r.status});return j};
+const wait=t=>new Promise(r=>setTimeout(r,t)),BT=BUY.textContent,say=(t,ok)=>{M.textContent=t||'';M.hidden=!t;M.classList.toggle('ok',!!ok)},busy=t=>{BUY.disabled=!!t;BUY.textContent=t||BT};
+const lib=()=>window.Razorpay?Promise.resolve():new Promise((r,j)=>{const e=document.createElement('script');e.src='https://checkout.razorpay.com/v1/checkout.js';e.onload=r;e.onerror=()=>j(Error('The payment window could not load. You have not been charged. Check your internet and try again.'));document.head.append(e)});
+const check=async(o,n)=>{for(let i=0;i<n;i++){try{if((await call({action:'check',order:o.order,claim:o.claim})).code)return true}catch(e){if(e.status===404)return false}await wait(i<5?2000:4000)}return false};
+const done=()=>{box.set(CK,{done:true});unlock();BUY.hidden=true;say('Congratulations, your 30 days of coaching are booked. Your 5 extra interviews are ready now. We’re emailing you now. Reply with 2 or 3 times for your first call.',true);all('.skip',a=>{a.textContent='Open my interview room'})};
+BUY.onclick=async()=>{if(BUY.disabled)return;if(!code)return say('Please open this page from the link you got after paying.');say();busy('Opening payment');
+ try{const claim=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join(''),[j]=await Promise.all([call({action:'coach',code,claim}),lib()]);if(j.done)return done();
+  const o={order:j.order,claim,at:Date.now()},me=box.get('gsme')||{};box.set(CK,o);let paid=false;
+  const rz=new Razorpay({key:j.key,order_id:j.order,amount:j.amount,currency:'INR',name:'GetSkyReady',description:'30 days of coaching',image:'https://getskyready.com/icon-512.png',prefill:me.code===code.slice(-8)?{name:me.name,email:me.email,contact:'+91'+me.phone}:{},theme:{color:'#1f49e0'},
+   handler:async r=>{paid=true;busy('Confirming your payment');say('Payment received. Please keep this page open.',true);let ok=false;
+    for(let i=0;i<3&&!ok;i++){try{ok=!!(await call({action:'confirm',order:j.order,payment:r.razorpay_payment_id,signature:r.razorpay_signature})).code}catch(e){if(e.status===400)break}if(!ok)await wait(1500)}
+    if(ok||await check(o,20))return done();busy('Payment being confirmed');say('Your bank is still confirming the payment. Please don’t pay again. We’ll email you as soon as it’s done.',true)},
+   modal:{ondismiss:async()=>{if(paid)return;busy('Checking your payment');if(await check(o,2))return done();busy();say('The payment was not completed. If money left your account, don’t pay again: wait a few minutes and reopen this page.')}}});
+  rz.open();busy('Waiting for payment')}
+ catch(e){busy();say(e.status===500?'We could not open the payment. You have not been charged. Please try again.':e.message)}};
+/* she paid in her UPI app and came back to a reloaded page */
+(async()=>{const o=box.get(CK);if(!o||!code)return;if(o.done)return done();if(Date.now()-o.at<864e5&&await check(o,1))done()})();
 }</script></body></html>
