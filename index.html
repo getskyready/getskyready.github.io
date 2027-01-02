@@ -2,6 +2,11 @@
 <html lang="en-IN" class="blue">
 <head>
 <meta charset="utf-8">
+<script>/* anyone arriving from Instagram or Facebook goes to the short page; typed addresses, Google and our own links stay here */
+(()=>{try{const q=new URLSearchParams(location.search),r=document.referrer?new URL(document.referrer).hostname:'',ig=/(^|\.)instagram\.com$/.test(r),fb=/(^|\.)(facebook|fb)\.com$/.test(r);
+if(r===location.hostname||q.has('full')||!(q.has('fbclid')||ig||fb))return;
+if(!q.get('utm_source')){q.set('utm_source',ig||/Instagram/.test(navigator.userAgent)?'instagram':'facebook');q.set('utm_medium','social');q.set('utm_campaign','home_redirect')}
+location.replace('start?'+q)}catch(_){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GetSkyReady | Cabin Crew Readiness Test</title>
 <meta name="claude:search" content="Landing page for GetSkyReady, a cabin crew interview practice product for India. It opens on a 3D aircraft window that you fly through into a royal blue sky, then shows a try-an-answer demo, the live interview room, a sample report and a boarding-pass offer at ₹499. Also: sales page, air hostess interview prep website.">
