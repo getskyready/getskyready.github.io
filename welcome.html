@@ -99,7 +99,7 @@ const unlock=say=>{if(open)return;open=true;B.classList.remove('lock');B.removeA
 const add=d=>{w+=d;B.style.setProperty('--w',Math.min(100,w/UNLOCK*100)+'%');if(live)try{localStorage.setItem(key,Math.round(w))}catch(_){}if(w>=UNLOCK)unlock(true);else if(!open)$('lk').textContent=w?'Opens in '+mm(UNLOCK-w):'Watch the video to unlock. It opens in '+mm(UNLOCK)+'.'};
 let start=()=>{};
 /* the real page plays her video from Wistia; the preview uses a small copy of the same video */
-if(live&&WISTIA){let V=null,want=false,last=0,seen=-1;const e=document.createElement('div');e.className='wistia_embed wistia_async_'+WISTIA+' videoFoam=false playerColor=1f49e0 playsinline=true';e.style.cssText='position:absolute;inset:0;width:100%;height:100%';$('vid').prepend(e);
+if(live&&WISTIA){let V=null,want=false,last=0,seen=-1;const e=document.createElement('div');e.className='wistia_embed wistia_async_'+WISTIA+' videoFoam=false playButton=false playerColor=1f49e0 playsinline=true';e.style.cssText='position:absolute;inset:0;width:100%;height:100%';$('vid').prepend(e);
  const rescue=()=>{if(!V){unlock(true);$('play').hidden=true}}; /* a video that can't load must never lock out a paid buyer */
  const play=()=>{V.volume(1);V.play();setTimeout(()=>{$('play').hidden=true},250)};start=()=>{if(V)play();else{want=true;$('play').querySelector('span').textContent='Loading your video'}};
  (window._wq=window._wq||[]).push({id:WISTIA,onReady:v=>{V=v;v.bind('play',()=>{$('play').hidden=true});v.bind('seek',t=>{last=t});
