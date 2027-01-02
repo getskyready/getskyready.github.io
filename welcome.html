@@ -60,7 +60,7 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.1;font-weight:800;text-wrap:balance
 <section class="w in"><div><h1 id="hi">Congratulations, you’re in.</h1><p id="got">Your 3 live interviews are ready. You have 30 days to use them.</p></div>
 <img class="pl" src="plane.webp" alt="" width="900" height="313">
 <div class="vid" id="vid"><button type="button" id="play"><i></i><span>Tap to watch with sound</span></button></div>
-<div><a class="btn room lock" id="main" role="button" tabindex="0" aria-disabled="true" aria-describedby="lk"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sh" d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/></svg>Open my interview room</span></a><p class="lk" id="lk">Watch the video to unlock</p><p class="sr" id="sr" role="status"></p><p class="mail">We’re emailing you the same link. Can’t see it? Check your spam and Promotions tabs too.</p></div></section>
+<div><a class="btn room lock" id="main" role="button" tabindex="0" aria-disabled="true" aria-describedby="lk"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sh" d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/></svg>Start my training</span></a><p class="lk" id="lk">Watch the video to unlock</p><p class="sr" id="sr" role="status"></p><p class="mail">We’re emailing you the same link. Can’t see it? Check your spam and Promotions tabs too.</p></div></section>
 
 <section class="w how"><h2>Here’s how it works</h2><ol><li><h3>Open your room</h3><p>Sit somewhere quiet, put your earphones in and say hello.</p></li><li><h3>Just talk</h3><p>The AI recruiter listens and asks the next question. It takes about 5 minutes.</p></li><li><h3>Read your report</h3><p>See your score, how each answer came across and a stronger way to say it.</p></li><li><h3>Go again</h3><p>Fix one thing, take the next interview and see what changed.</p></li></ol></section>
 
@@ -69,7 +69,7 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.1;font-weight:800;text-wrap:balance
 <p class="nt" id="nt" hidden><b>Already have your 15-minute call? Keep it.</b><span>That call shows you what to fix. Coaching gives you 4 more calls and 5 more interviews to fix it together.</span></p>
 <div class="plus"><div><b>5 more</b><span>live AI interviews</span></div><i>+</i><div><b>4 calls</b><span>one to one with cabin crew</span></div></div>
 <ol class="wk"><li><span>Week 1</span><h3>Find what’s holding you back</h3><p>She goes through your interview reports with you and picks the three things to work on first.</p></li><li><span>Week 2</span><h3>Build answers that sound like you</h3><p>You turn your own real moments into clear answers. Nothing to memorise.</p></li><li><span>Week 3</span><h3>Speak and look the part</h3><p>Clear English, your CV, grooming, and what to do when your mind goes blank.</p></li><li><span>Week 4</span><h3>Face a full mock interview</h3><p>She plays the recruiter. You leave with a short list to go over before the real day.</p></li></ol>
-<div class="bt"><ul><li>5 more live AI interviews, each with a report</li><li>4 personal calls, 20 minutes each</li><li>Help with your English, answers, CV and grooming</li><li>One practice task after every call</li><li>Send your questions between calls and get a reply within 2 days</li><li>The same person with you from week 1 to week 4</li></ul><div><button class="btn c buy">Get me fully ready for ₹1,500</button><p class="msg" role="status" hidden></p><a class="skip room" href="interview">No thanks, open my interview room</a></div></div>
+<div class="bt"><ul><li>5 more live AI interviews, each with a report</li><li>4 personal calls, 20 minutes each</li><li>Help with your English, answers, CV and grooming</li><li>One practice task after every call</li><li>Send your questions between calls and get a reply within 2 days</li><li>The same person with you from week 1 to week 4</li></ul><div><button class="btn c buy">Get me fully ready for ₹1,500</button><p class="msg" role="status" hidden></p><a class="skip room" href="student">No thanks, open my interview room</a></div></div>
 </section>
 </div>
 
@@ -78,7 +78,7 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.1;font-weight:800;text-wrap:balance
 <div><dt>What if her flight clashes with my call?</dt><dd>She’s working crew, so it can happen. We’ll move the call, and you won’t lose it.</dd></div>
 <div><dt>My English is weak. Will I manage?</dt><dd>Yes. Speak the way you normally do. Making your English clearer is part of the work.</dd></div>
 <div><dt>Will this get me selected?</dt><dd>Nobody can promise that, and airlines have their own rules. What you get is honest help with how you prepare and answer.</dd></div></dl>
-<a class="btn room" href="interview" style="background:#fff;color:var(--ink)">Open my interview room</a>
+<a class="btn room" href="student" style="background:#fff;color:var(--ink)">Start my training</a>
 <p class="fine">Coaching is one payment of ₹1,500 with no auto-renewal. No refunds, but a failed or duplicate payment is returned. By paying you agree to our <a href="terms" style="color:inherit">terms</a>. This is practice and guidance only, not a job guarantee. GetSkyReady is not linked to any airline.</p></section></div>
 </main>
 <script>{
@@ -92,10 +92,10 @@ const draw=up=>{
  $('nt').hidden=!up};
 draw(h.get('up')==='1');
 /* ---- the lock: her room and the offer open together after UNLOCK seconds really watched ---- */
-const WISTIA='4lrplc3wm7',VIDEO='welcome.mp4',UNLOCK=80,room='interview'+(code?'#t='+code:''),key='gsw'+code.slice(-8),B=$('main');
+const WISTIA='4lrplc3wm7',VIDEO='welcome.mp4',UNLOCK=80,room='student'+(code?'#t='+code:''),key='gsw'+code.slice(-8),B=$('main');
 let w=0,open=false;if(live)try{w=Number(localStorage.getItem(key))||0}catch(_){}
 const mm=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-const unlock=say=>{if(open)return;open=true;B.classList.remove('lock');B.removeAttribute('aria-disabled');B.removeAttribute('role');B.removeAttribute('tabindex');all('.room',a=>{a.href=room});all('.late',x=>x.hidden=false);$('lk').textContent='Unlocked. Your room is open.';if(say)$('sr').textContent='Your interview room is unlocked.'};
+const unlock=say=>{if(open)return;open=true;B.classList.remove('lock');B.removeAttribute('aria-disabled');B.removeAttribute('role');B.removeAttribute('tabindex');all('.room',a=>{a.href=room});all('.late',x=>x.hidden=false);$('lk').textContent='Unlocked. Your training is open.';if(say)$('sr').textContent='Your training page is unlocked.'};
 const add=d=>{w+=d;B.style.setProperty('--w',Math.min(100,w/UNLOCK*100)+'%');if(live)try{localStorage.setItem(key,Math.round(w))}catch(_){}if(w>=UNLOCK)unlock(true);else if(!open)$('lk').textContent=w?'Opens in '+mm(UNLOCK-w):'Watch the video to unlock. It opens in '+mm(UNLOCK)+'.'};
 let start=()=>{};
 /* the real page plays her video from Wistia; the preview uses a small copy of the same video */
@@ -124,7 +124,7 @@ const call=async b=>{let r;try{r=await fetch(API,{method:'POST',headers:{'Conten
 const wait=t=>new Promise(r=>setTimeout(r,t)),BT=BUY.textContent,say=(t,ok)=>{M.textContent=t||'';M.hidden=!t;M.classList.toggle('ok',!!ok)},busy=t=>{BUY.disabled=!!t;BUY.textContent=t||BT};
 const lib=()=>window.Razorpay?Promise.resolve():new Promise((r,j)=>{const e=document.createElement('script');e.src='https://checkout.razorpay.com/v1/checkout.js';e.onload=r;e.onerror=()=>j(Error('The payment window could not load. You have not been charged. Check your internet and try again.'));document.head.append(e)});
 const check=async(o,n)=>{for(let i=0;i<n;i++){try{if((await call({action:'check',order:o.order,claim:o.claim})).code)return true}catch(e){if(e.status===404)return false}await wait(i<5?2000:4000)}return false};
-const done=()=>{box.set(CK,{done:true});unlock();BUY.hidden=true;say('Congratulations, your 30 days of coaching are booked. Your 5 extra interviews are ready now. We’re emailing you now. Reply with 2 or 3 times for your first call.',true);all('.skip',a=>{a.textContent='Open my interview room'})};
+const done=()=>{box.set(CK,{done:true});box.set('gsmentor',code.slice(-8));unlock();BUY.hidden=true;say('Congratulations, your 30 days of coaching are booked. Your 5 extra interviews are ready now. We’re emailing you now. Reply with 2 or 3 times for your first call.',true);all('.skip',a=>{a.textContent='Start my training'})};
 BUY.onclick=async()=>{if(BUY.disabled)return;if(!code)return say('Please open this page from the link you got after paying.');say();busy('Opening payment');
  try{const claim=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join(''),[j]=await Promise.all([call({action:'coach',code,claim}),lib()]);if(j.done)return done();
   const o={order:j.order,claim,at:Date.now()},me=box.get('gsme')||{};box.set(CK,o);let paid=false;
