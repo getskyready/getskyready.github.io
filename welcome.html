@@ -137,4 +137,4 @@ BUY.onclick=async()=>{if(BUY.disabled)return;if(!code)return say('Please open th
  catch(e){busy();say(e.status===500?'We could not open the payment. You have not been charged. Please try again.':e.message)}};
 /* she paid in her UPI app and came back to a reloaded page */
 (async()=>{const o=box.get(CK);if(!o||!code)return;if(o.done)return done();if(Date.now()-o.at<864e5&&await check(o,1))done()})();
-}</script></body></html>
+}</script><script src="t.js" defer></script></body></html>

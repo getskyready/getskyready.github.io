@@ -120,4 +120,4 @@ document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&H)load().then(ok=>ok===false&&enter()).catch(()=>{})});setInterval(()=>{if(!document.hidden&&H&&H.interviews.some(x=>x.running))load().catch(()=>{})},15000);
 let rw=innerWidth;addEventListener('resize',()=>{if(H&&(innerWidth<700)!==(rw<700))route(facts());rw=innerWidth});
 enter().then(()=>{if(H&&!H.mentor)gscoach.back(CODE).then(x=>x&&booked())});
-</script></body></html>
+</script><script src="t.js" defer></script></body></html>

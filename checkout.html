@@ -91,7 +91,7 @@ async function watch(o,tries){for(let i=0;i<tries;i++){try{const j=await call({a
 const lib=()=>window.Razorpay?Promise.resolve():new Promise((r,j)=>{const e=document.createElement('script');e.src='https://checkout.razorpay.com/v1/checkout.js';e.onload=r;e.onerror=()=>j(Error('The payment window could not load. You have not been charged. Check your internet and try again.'));document.head.append(e)});
 async function pay(d){say();busy('Opening payment');let o;
  try{const claim=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');
-  const [j]=await Promise.all([call({action:'order',...d,claim,source:src,tester}),lib()]);o={order:j.order,claim,up:d.upgrade,at:Date.now(),amount:j.amount/100};box.set('gsorder',o);
+  const [j]=await Promise.all([call({action:'order',...d,claim,source:src,tester}),lib()]);o={order:j.order,claim,up:d.upgrade,at:Date.now(),amount:j.amount/100};box.set('gsorder',o);window.gsr&&gsr('order',j.order);
   let paid=false;const rz=new Razorpay({key:j.key,order_id:j.order,amount:j.amount,currency:'INR',name:'GetSkyReady',description:d.upgrade?'Interview Kit + 777 Upgrade':'Interview Kit',image:'https://getskyready.com/icon-512.png',prefill:{name:d.name,email:d.email,contact:'+91'+d.phone},theme:{color:'#1f49e0'},
    handler:async r=>{paid=true;busy('Confirming your payment');say('Payment received. Please keep this page open.',true);let code=null;
     for(let i=0;i<3&&!code;i++){try{code=(await call({action:'confirm',order:j.order,payment:r.razorpay_payment_id,signature:r.razorpay_signature})).code}catch(e){if(e.status===400)break}if(!code)await wait(1500)}
@@ -102,4 +102,4 @@ async function pay(d){say();busy('Opening payment');let o;
 $('f').onsubmit=e=>{e.preventDefault();if($('pay').disabled)return;const phone=$('p').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,''),name=$('n').value.trim(),email=$('m').value.trim();const c=[['n',name?'':'Enter your first name.'],['p',/^[6-9]\d{9}$/.test(phone)?'':'Enter a 10-digit mobile number.'],['m',/^\S+@\S+\.\S{2,}$/.test(email)?'':'Enter a valid email, so your link reaches you.']];c.forEach(x=>bad(...x));const f=c.find(x=>x[1]);if(f)return $(f[0]).focus();box.set('gsname',name);box.set('gsme',{name,phone,email});window.gspx&&gspx('AddPaymentInfo',$('up').checked?1276:499);pay({name,phone,email,upgrade:$('up').checked})};
 (async()=>{const old=box.get('gsorder');if(old&&Date.now()-old.at<864e5){busy('Checking your last payment');const c=await watch(old,1);if(c)return enter(c)}
  try{const c=await call({action:'config',tester});$('test').hidden=!(c.open&&c.test);if(c.open)busy();else{busy('Checkout opens soon');say('We’re getting the checkout ready. Please come back soon.',true)}}catch(e){busy('Checkout unavailable');say(e.message)}})();
-</script><script src="px.js" defer></script></body></html>
+</script><script src="px.js" defer></script><script src="t.js" defer></script></body></html>
